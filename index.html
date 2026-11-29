@@ -1118,7 +1118,7 @@
                                                 <i class="fas fa-ticket-alt me-1"></i> Bukti Tiket (PNG)
                                             </button>
                                             <button type="button" class="btn btn-sm btn-primary fw-semibold" onclick="printOfficialResponseLetter()" title="Cetak Lembar Tanggapan Resmi Layanan Data Sektoral">
-                                                <i class="fas fa-file-invoice me-1"></i> Cetak Lembar Tanggapan Resmi
+                                                <i class="fas fa-file-invoice me-1"></i> Cetak Lembar Tanggapan
                                             </button>
                                         </div>
                                     </div>
@@ -4823,7 +4823,7 @@
 
                     <div class="doc-heading">
                         <h3>LEMBAR TANGGAPAN LAYANAN PERMINTAAN DATA SEKTORAL</h3>
-                        <p>Nomor Tiket Elektronik: ${escapeHtml(t.ticketId || '-')} &nbsp;|&nbsp; Kode SOP: SOP/DINPMP2KUKM/DATIN/01</p>
+                        <p>Nomor Tiket Elektronik: ${escapeHtml(t.ticketId || '-')} &nbsp;|&nbsp; No SOP: 188.4/057/DINPMP2KUKM/2026</p>
                     </div>
 
                     <table class="info-table">
@@ -4856,13 +4856,13 @@
                             <td>${escapeHtml(t.keperluan || '-')}</td>
                         </tr>
                         <tr>
-                            <td class="lbl">Status Keputusan Layanan</td>
+                            <td class="lbl">Status Layanan</td>
                             <td><span class="status-box">${statusLabel}</span></td>
                         </tr>
                     </table>
 
                     <div class="note-box">
-                        <div class="note-title">Keterangan Resmi &amp; Tindak Lanjut Admin Bidang Data dan Sistem Informasi:</div>
+                        <div class="note-title">Keterangan &amp; Tindak Lanjut Admin Bidang Data dan Sistem Informasi:</div>
                         <div style="white-space: pre-wrap;">${escapeHtml(adminNoteTxt)}</div>
                     </div>
 
@@ -4875,7 +4875,7 @@
                             <div class="qr-info">
                                 <b style="color:#1e3c72; font-size:8.8pt;">QR CODE VERIFIKASI SISTEM SI PENDATA</b><br>
                                 ID Tiket: <b>${escapeHtml(t.ticketId || '-')}</b> &nbsp;|&nbsp; Cetak: ${escapeHtml(tglCetak)}<br>
-                                <i>Bukti tanggapan layanan ini diterbitkan secara elektronik oleh Sistem Informasi SI PENDATA DINPMP2KUKM Kabupaten Bangka sesuai UU No. 11/2008 jo. UU No. 1/2024 (UU ITE) dan Perpres No. 95/2018 (SPBE) sehingga sah sebagai bukti layanan tanpa tanda tangan basah. Pindai QR Code dengan kamera HP untuk membuka &amp; memverifikasi status tiket langsung di portal SI PENDATA.</i>
+                                <i>Bukti tanggapan layanan ini diterbitkan secara elektronik oleh Sistem Informasi SI PENDATA DINPMP2KUKM Kabupaten Bangka sesuai UU No. 11/2008 jo. UU No. 1/2024 (UU ITE) dan Perpres No. 95/2018 (SPBE). Pindai QR Code dengan kamera HP untuk membuka &amp; memverifikasi status tiket langsung di portal SI PENDATA.</i>
                             </div>
                         </div>
                         <div style="text-align:center; min-width: 235px; display:flex; flex-direction:column; justify-content:space-between; padding: 4px 0;">
