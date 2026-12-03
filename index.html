@@ -240,6 +240,142 @@
             .visitor-strip-box { width: 100%; justify-content: space-around; padding: 12px 14px; }
         }
 
+        /* ================= PETA INTERAKTIF SVG KABUPATEN BANGKA (KONTUR RESMI BPS/BAPPEDA + INSET PULAU BANGKA) ================= */
+        .bangka-map-wrapper {
+            position: relative;
+            background: linear-gradient(160deg, #e7f0f8 0%, #d6e4f0 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 8px;
+            overflow: hidden;
+            user-select: none;
+        }
+        body.dark-mode .bangka-map-wrapper {
+            background: linear-gradient(160deg, #102033 0%, #091320 100%);
+        }
+        .bangka-map-svg {
+            width: 100%;
+            height: auto;
+            max-height: 515px;
+            display: block;
+            margin: 0 auto;
+        }
+        .bangka-neighbor-land {
+            fill: #cbd5e1;
+            stroke: #94a3b8;
+            stroke-width: 1.4;
+            stroke-linejoin: round;
+            pointer-events: none;
+        }
+        body.dark-mode .bangka-neighbor-land {
+            fill: #243447;
+            stroke: #475569;
+        }
+        .map-water-label {
+            font-size: 10.5px;
+            font-style: italic;
+            font-weight: 600;
+            fill: #5b82a8;
+            letter-spacing: 0.7px;
+            pointer-events: none;
+        }
+        body.dark-mode .map-water-label {
+            fill: #648cb5;
+        }
+        .map-border-note {
+            font-size: 9.5px;
+            font-weight: 600;
+            fill: #64748b;
+            pointer-events: none;
+        }
+        body.dark-mode .map-border-note {
+            fill: #94a3b8;
+        }
+        .kec-poly {
+            stroke: #ffffff;
+            stroke-width: 1.6;
+            stroke-linejoin: round;
+            cursor: pointer;
+            transition: fill 0.25s ease, filter 0.18s ease, stroke 0.18s ease, stroke-width 0.18s ease;
+        }
+        body.dark-mode .kec-poly {
+            stroke: #0f172a;
+        }
+        .kec-poly:hover {
+            filter: brightness(1.07) drop-shadow(0 3px 7px rgba(15, 23, 42, 0.30));
+            stroke: #f39c12;
+            stroke-width: 3;
+        }
+        .kec-poly.active-kec {
+            stroke: #f39c12 !important;
+            stroke-width: 3.8 !important;
+            filter: drop-shadow(0 4px 10px rgba(243, 156, 18, 0.48));
+        }
+        .kec-label-group {
+            pointer-events: none;
+        }
+        .kec-label-name {
+            font-size: 11px;
+            font-weight: 700;
+            text-anchor: middle;
+            paint-order: stroke;
+            stroke-width: 3.4px;
+            stroke-linejoin: round;
+        }
+        .kec-label-val {
+            font-size: 9.5px;
+            font-weight: 600;
+            text-anchor: middle;
+            paint-order: stroke;
+            stroke-width: 2.8px;
+            stroke-linejoin: round;
+        }
+        .map-floating-tooltip {
+            position: absolute;
+            z-index: 30;
+            pointer-events: none;
+            display: none;
+            min-width: 205px;
+            max-width: 260px;
+            background: rgba(15, 23, 42, 0.95);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 0.78rem;
+            line-height: 1.38;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+        }
+        .map-legend-swatch {
+            display: inline-block;
+            width: 20px;
+            height: 10px;
+            border-radius: 3px;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+        }
+        .map-rank-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 10px;
+            border-radius: 9px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            cursor: pointer;
+            transition: all 0.16s ease;
+            font-size: 0.8rem;
+        }
+        .map-rank-item:hover {
+            border-color: var(--primary-color);
+            transform: translateX(2px);
+        }
+        .map-rank-item.active-kec-item {
+            border-color: #f39c12;
+            background: rgba(243, 156, 18, 0.12);
+            font-weight: 700;
+        }
+
         .app-view { display: none; animation: fadeIn 0.3s ease-in-out; }
         .app-view.active { display: block; }
         
@@ -605,6 +741,42 @@
                 </div>
             </div>
 
+            <!-- ROW 1B: PETA INTERAKTIF SEBARAN USAHA/KBLI & RENCANA INVESTASI KABUPATEN BANGKA -->
+            <div class="card p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+                    <div>
+                        <h5 class="fw-bold mb-0"><i class="fas fa-map-marked-alt text-primary me-2"></i>Peta Sebaran Usaha/KBLI &amp; Rencana Investasi Kabupaten Bangka</h5>
+                        <small class="text-muted">Batas wilayah 8 kecamatan mengacu Peta Administrasi Kabupaten Bangka  — gradasi warna otomatis mengikuti filter <b>Tahun</b>, <b>Skala Usaha</b>, dan <b>KBLI</b> aktif</small>
+                    </div>
+                    <div class="d-flex align-items-center flex-wrap gap-2 no-print">
+                        <span class="badge bg-primary bg-opacity-10 text-primary border border-primary" id="dash-map-scope-badge">Semua Tahun • Semua KBLI</span>
+                        <div class="btn-group chart-toggle-group" role="group">
+                            <button type="button" class="btn btn-primary active" id="btn-map-dash-investasi" onclick="setChartMetric('investasi')">Rp Investasi</button>
+                            <button type="button" class="btn btn-outline-primary" id="btn-map-dash-proyek" onclick="setChartMetric('proyek')">Jumlah Proyek</button>
+                            <button type="button" class="btn btn-outline-primary" id="btn-map-dash-tki" onclick="setChartMetric('tki')">Tenaga Kerja</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 align-items-stretch">
+                    <div class="col-lg-7 d-flex flex-column">
+                        <div class="bangka-map-wrapper flex-fill d-flex flex-column justify-content-center" id="dash-map-wrapper">
+                            <div id="dash-bangka-map-container"></div>
+                            <div class="map-floating-tooltip" id="dash-map-tooltip"></div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-2 px-1 small text-muted" id="dash-map-legend">
+                            <span>Memuat legenda peta...</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 d-flex flex-column">
+                        <div class="p-3 rounded-3 bg-light border mb-2" id="dash-map-selected-box">
+                            <div class="small text-muted">Klik salah satu kecamatan pada peta untuk melihat detail &amp; memfilter dashboard.</div>
+                        </div>
+                        <div class="d-flex flex-column gap-1 flex-fill" id="dash-map-rank-list"></div>
+                    </div>
+                </div>
+            </div>
+
             <!-- ROW 2: GRAFIK INTERAKTIF & PROPORSI SKALA -->
             <div class="row g-4 mb-4">
                 <div class="col-lg-8">
@@ -933,6 +1105,42 @@
                     <span class="badge bg-primary bg-opacity-10 text-primary border border-primary">Batas Lapor: Tanggal 1–15 Setelah Akhir Periode</span>
                 </div>
                 <div class="row g-3" id="lkpm-skala-cards-container"></div>
+            </div>
+
+            <!-- ROW 2B: PETA INTERAKTIF REALISASI INVESTASI & KEPATUHAN LKPM KABUPATEN BANGKA -->
+            <div class="card p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+                    <div>
+                        <h5 class="fw-bold mb-0"><i class="fas fa-map-marked-alt text-success me-2"></i>Peta Sebaran Realisasi Investasi &amp; Kepatuhan LKPM Kabupaten Bangka</h5>
+                        <small class="text-muted">Batas wilayah 8 kecamatan mengacu Peta Administrasi Kabupaten Bangka  — gradasi warna mengikuti filter <b>Tahun</b>, <b>Triwulan</b>, <b>Skala</b>, &amp; <b>PMDN/PMA</b></small>
+                    </div>
+                    <div class="d-flex align-items-center flex-wrap gap-2 no-print">
+                        <span class="badge bg-success bg-opacity-10 text-success border border-success" id="lkpm-map-scope-badge">Semua Periode</span>
+                        <div class="btn-group chart-toggle-group" role="group">
+                            <button type="button" class="btn btn-success active" id="btn-map-lkpm-inv" onclick="setLkpmMapMetric('inv')">Rp Realisasi</button>
+                            <button type="button" class="btn btn-outline-success" id="btn-map-lkpm-lap" onclick="setLkpmMapMetric('lap')">Laporan LKPM</button>
+                            <button type="button" class="btn btn-outline-success" id="btn-map-lkpm-tki" onclick="setLkpmMapMetric('tki')">Serapan TKI</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 align-items-stretch">
+                    <div class="col-lg-7 d-flex flex-column">
+                        <div class="bangka-map-wrapper flex-fill d-flex flex-column justify-content-center" id="lkpm-map-wrapper">
+                            <div id="lkpm-bangka-map-container"></div>
+                            <div class="map-floating-tooltip" id="lkpm-map-tooltip"></div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-2 px-1 small text-muted" id="lkpm-map-legend">
+                            <span>Memuat legenda peta...</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 d-flex flex-column">
+                        <div class="p-3 rounded-3 bg-light border mb-2" id="lkpm-map-selected-box">
+                            <div class="small text-muted">Klik salah satu kecamatan pada peta untuk melihat detail &amp; memfilter laporan LKPM.</div>
+                        </div>
+                        <div class="d-flex flex-column gap-1 flex-fill" id="lkpm-map-rank-list"></div>
+                    </div>
+                </div>
             </div>
 
             <!-- ROW 3: GRAFIK TREN REALISASI & DISTRIBUSI REALISASI PER KECAMATAN -->
@@ -1706,7 +1914,7 @@
                     </div>
                 </div>
                 <div class="small text-muted mb-3" style="font-size: 0.74rem;">
-                    <span class="live-dot"></span>Statistik Kunjungan Real-Time SI PENDATA &bull; <span id="pub-vis-note">Tercatat otomatis</span>
+                    <span class="live-dot"></span>Statistik Kunjungan Real-Time SI PENDATA &bull; <span id="pub-vis-note">Tercatat otomatis (termasuk rekap log eksekusi server sejak 27 Nov 2026)</span>
                 </div>
             </div>
 
@@ -1724,9 +1932,9 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script>
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw17ntqxuoSAASGySYMuwUfqFYxQcoQ7nAJBORRboKD32_qlOmNs9xjoNLXyBph7ivgCg/exec'; 
-        const LOCAL_STORAGE_KEY = 'SIPENDATA_BANGKA_CACHE_V29';
-        const LEGACY_STORAGE_KEYS = ['SIPENDATA_BANGKA_CACHE_V28', 'SIPENDATA_BANGKA_CACHE_V27', 'SIPENDATA_BANGKA_CACHE_V26', 'SIPENDATA_BANGKA_CACHE_V25', 'SIPENDATA_BANGKA_CACHE_V24', 'SIPENDATA_BANGKA_CACHE_V23', 'SIPENDATA_BANGKA_CACHE_V22', 'SIPENDATA_BANGKA_CACHE_V21', 'SIPENDATA_BANGKA_CACHE_V20', 'SIPENDATA_BANGKA_CACHE_V19', 'SIPENDATA_BANGKA_CACHE_V18', 'SIPENDATA_BANGKA_CACHE_V17', 'SIPENDATA_BANGKA_CACHE_V14', 'SIPENDATA_BANGKA_CACHE_V13', 'MENDATA_BANGKA_CACHE_V12', 'MENDATA_BANGKA_CACHE_V11', 'MENDATA_BANGKA_CACHE_V10', 'MENDATA_BANGKA_CACHE_V9', 'MENDATA_BANGKA_CACHE_V8'];
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzluuqxKRYkeHpWQ5K84l71lcRtHF_tCpuaoqRwpq0DGwM6AArDhgpvh2X29bqjnG_TpQ/exec'; 
+        const LOCAL_STORAGE_KEY = 'SIPENDATA_BANGKA_CACHE_V32';
+        const LEGACY_STORAGE_KEYS = ['SIPENDATA_BANGKA_CACHE_V31', 'SIPENDATA_BANGKA_CACHE_V30', 'SIPENDATA_BANGKA_CACHE_V29', 'SIPENDATA_BANGKA_CACHE_V28', 'SIPENDATA_BANGKA_CACHE_V27', 'SIPENDATA_BANGKA_CACHE_V26', 'SIPENDATA_BANGKA_CACHE_V25', 'SIPENDATA_BANGKA_CACHE_V24', 'SIPENDATA_BANGKA_CACHE_V23', 'SIPENDATA_BANGKA_CACHE_V22', 'SIPENDATA_BANGKA_CACHE_V21', 'SIPENDATA_BANGKA_CACHE_V20', 'SIPENDATA_BANGKA_CACHE_V19', 'SIPENDATA_BANGKA_CACHE_V18', 'SIPENDATA_BANGKA_CACHE_V17', 'SIPENDATA_BANGKA_CACHE_V14', 'SIPENDATA_BANGKA_CACHE_V13', 'MENDATA_BANGKA_CACHE_V12', 'MENDATA_BANGKA_CACHE_V11', 'MENDATA_BANGKA_CACHE_V10', 'MENDATA_BANGKA_CACHE_V9', 'MENDATA_BANGKA_CACHE_V8'];
         const DEFAULT_REQUIRED_YEARS = ['2026', '2025', '2024'];
 
         let GLOBAL_DATA = null;
@@ -1736,6 +1944,8 @@
         let SELECTED_KBLI_SET = new Set();
 
         let CURRENT_CHART_METRIC = 'investasi';
+        let CURRENT_LKPM_MAP_METRIC = 'inv';
+        let DASHBOARD_MAP_KEC_DATA = {};
         let CURRENT_TOP5_METRIC = 'proyek';
         let CURRENT_SORT = { col: 'investasi', asc: false };
 
@@ -2867,6 +3077,8 @@
             let countyBaselineProyek = 0;
             let countyBaselineInv = 0;
             let countyBaselineTKI = 0;
+            let mapKecamatanAll = {};
+            validKecKeys.forEach(k => { mapKecamatanAll[k] = { proyek: 0, investasi: 0, tki: 0 }; });
 
             if (hasKbliFilter && GLOBAL_DATA.rawList && GLOBAL_DATA.rawList.length > 0) {
                 GLOBAL_DATA.rawList.forEach(item => {
@@ -2893,6 +3105,12 @@
                         countyBaselineProyek += projCount;
                         countyBaselineInv += invVal;
                         countyBaselineTKI += tkiVal;
+                        if (item.kecamatan && item.kecamatan !== 'undefined' && item.kecamatan !== 'Lainnya') {
+                            if (!mapKecamatanAll[item.kecamatan]) mapKecamatanAll[item.kecamatan] = { proyek: 0, investasi: 0, tki: 0 };
+                            mapKecamatanAll[item.kecamatan].proyek += projCount;
+                            mapKecamatanAll[item.kecamatan].investasi += invVal;
+                            mapKecamatanAll[item.kecamatan].tki += tkiVal;
+                        }
                     }
                 });
             } else {
@@ -2901,6 +3119,11 @@
                     countyBaselineProyek += orig.proyek || 0;
                     countyBaselineInv += orig.investasi || 0;
                     countyBaselineTKI += orig.tki || 0;
+                    mapKecamatanAll[kec] = {
+                        proyek: orig.proyek || 0,
+                        investasi: orig.investasi || 0,
+                        tki: orig.tki || 0
+                    };
                 }
             }
 
@@ -2986,6 +3209,13 @@
                         countyBaselineProyek = fbProyek;
                         countyBaselineInv = fbInv;
                         countyBaselineTKI = fbTki;
+                        targetKecs.forEach(k => {
+                            mapKecamatanAll[k] = {
+                                proyek: distP[k] || 0,
+                                investasi: distI[k] || 0,
+                                tki: distT[k] || 0
+                            };
+                        });
                     }
                 }
 
@@ -3102,6 +3332,7 @@
                 sektor: Object.keys(UNFILTERED_TOP_SEKTOR_MAP).length > 0 ? UNFILTERED_TOP_SEKTOR_MAP : GLOBAL_DATA.sektor
             };
 
+            DASHBOARD_MAP_KEC_DATA = mapKecamatanAll;
             renderDashboard(CURRENT_FILTERED_DATA);
         }
 
@@ -3252,6 +3483,10 @@
                 const btn = document.getElementById('btn-metric-' + m);
                 if (btn) {
                     btn.className = (m === metric) ? 'btn btn-primary active' : 'btn btn-outline-primary';
+                }
+                const mapBtn = document.getElementById('btn-map-dash-' + m);
+                if (mapBtn) {
+                    mapBtn.className = (m === metric) ? 'btn btn-primary active' : 'btn btn-outline-primary';
                 }
             });
             const titleMap = {
@@ -3472,6 +3707,7 @@
 
             renderTop5Sektor(selectedKecFilter, selectedTahun);
             renderTrenTahunanChart(selectedKecFilter);
+            renderDashboardBangkaMap(selectedKecFilter, selectedTahun);
 
             if (typeof Chart === 'undefined') return;
 
@@ -4279,6 +4515,9 @@
                     `;
                 }).join('');
             }
+
+            // Render Peta Interaktif Realisasi Investasi (LKPM) 8 Kecamatan Kabupaten Bangka
+            renderLkpmBangkaMap(kecStats, fKec, scopeParts.join(' | '));
 
             // Render Tabel Rekapitulasi Realisasi Investasi (LKPM) per Kecamatan (Murni Data LKPM)
             const tbodyKec = document.getElementById('table-lkpm-kec-body');
@@ -6774,6 +7013,427 @@
             link.click();
             document.body.removeChild(link);
             showNotice('Rekap Excel Statistik Pengunjung berhasil diunduh!', 'success');
+        }
+
+
+        // ================= MODUL PETA INTERAKTIF SVG KABUPATEN BANGKA (GAYA 1: KONTUR RESMI + PULAU BANGKA INSET) =================
+
+        const BANGKA_MAP_GEO = {"viewBox": "0 0 560 700", "mainlandPoints": "87.9,46.1 87.9,50.9 94.6,54.7 100.4,64.3 98.4,85.3 106.1,99.6 103.2,112.1 107.0,115.9 107.0,125.4 119.5,130.2 125.2,142.6 123.3,159.8 104.2,166.5 103.2,170.4 115.6,174.2 119.5,191.4 134.8,212.4 128.1,225.8 118.5,223.9 103.2,234.4 85.1,235.3 72.6,224.8 66.9,223.9 62.1,215.3 54.5,220.0 44.9,221.0 40.2,218.1 38.2,208.6 28.7,210.5 28.7,499.1 33.5,501.0 45.9,497.2 66.0,501.9 100.4,501.9 109.0,505.8 110.9,516.3 131.9,528.7 141.4,529.6 152.0,535.4 157.7,554.5 155.8,561.2 149.1,565.0 152.9,571.7 150.0,579.3 156.7,604.2 169.2,616.6 170.1,624.2 178.7,632.8 181.6,641.4 178.7,658.6 162.5,683.5 169.2,690.2 179.7,693.0 426.2,693.0 432.9,688.3 439.6,693.0 490.2,692.1 490.2,678.7 486.4,677.8 475.9,685.4 467.3,674.9 469.2,663.4 488.3,660.6 485.4,652.9 492.1,646.2 486.4,636.7 478.8,633.8 476.8,639.5 464.4,648.1 453.0,648.1 448.2,644.3 463.5,617.6 468.2,614.7 465.4,607.0 469.2,599.4 476.8,596.5 476.8,588.9 469.2,587.0 468.2,580.3 474.9,579.3 479.7,587.9 488.3,585.1 485.4,576.5 478.8,572.6 479.7,563.1 474.0,556.4 476.8,551.6 488.3,550.7 489.3,545.9 471.1,535.4 468.2,523.0 470.2,515.3 466.3,509.6 474.9,501.9 474.0,497.2 462.5,488.6 472.1,477.1 466.3,471.4 458.7,480.9 448.2,473.3 450.1,468.5 460.6,468.5 463.5,460.8 460.6,441.7 462.5,434.1 453.9,403.5 458.7,393.0 457.7,384.4 466.3,348.1 480.7,333.8 482.6,325.2 470.2,309.9 461.6,312.7 453.9,308.0 440.5,308.9 426.2,303.2 426.2,295.5 436.7,290.8 427.2,270.7 427.2,265.0 434.8,254.4 414.7,245.8 403.3,228.6 405.2,221.0 391.8,214.3 381.3,196.2 379.4,186.6 356.4,167.5 346.9,144.6 345.9,134.0 354.5,112.1 372.7,111.1 369.8,101.6 306.8,60.5 289.6,69.1 265.7,60.5 260.9,54.7 262.8,30.8 259.0,28.0 238.9,26.1 230.3,38.5 200.7,40.4 175.8,48.0", "kecamatans": [{"name": "Belinyu", "points": "259.9,28.0 244.6,28.0 237.0,25.1 235.1,27.0 236.0,33.7 228.4,39.4 217.9,41.4 200.7,40.4 175.8,48.0 126.2,49.0 101.3,45.2 87.0,45.2 85.1,47.1 98.4,55.7 100.4,61.4 98.4,85.3 115.6,107.3 115.6,115.9 109.9,123.5 125.2,127.4 133.8,136.9 129.0,158.9 115.6,165.6 125.2,186.6 127.1,196.2 133.8,201.9 140.5,203.8 155.8,219.1 159.6,235.3 167.2,241.1 197.8,227.7 209.3,228.6 218.8,225.8 222.7,213.4 210.2,208.6 210.2,201.9 215.0,196.2 215.0,192.3 237.0,173.2 251.3,168.4 263.8,153.2 263.8,147.4 272.4,137.9 309.6,129.3 322.0,119.7 312.5,103.5 312.5,94.9 302.0,89.1 304.8,80.5 301.0,73.8 302.9,69.1 301.0,67.2 287.6,69.1 273.3,64.3 254.2,51.9 255.2,42.3 260.9,40.4 263.8,34.7", "lx": 200.7, "ly": 113.0}, {"name": "Riau Silip", "points": "368.9,102.5 353.6,93.9 350.7,90.1 345.0,89.1 332.6,76.7 319.2,71.0 307.7,62.4 305.8,64.3 307.7,68.1 302.9,72.9 306.8,79.6 305.8,88.2 314.4,93.9 314.4,103.5 323.0,115.9 323.0,121.6 314.4,128.3 301.0,134.0 276.2,137.9 264.7,149.3 265.7,153.2 252.3,169.4 239.9,173.2 219.8,189.5 211.2,205.7 215.0,209.5 223.6,212.4 222.7,224.8 208.3,230.6 202.6,228.6 194.0,230.6 175.8,239.2 173.9,242.0 185.4,253.5 177.8,261.1 170.1,263.0 161.5,258.3 150.0,257.3 146.2,248.7 147.2,235.3 141.4,227.7 127.1,234.4 122.3,234.4 119.5,239.2 128.1,245.8 128.1,250.6 124.2,254.4 131.9,262.1 128.1,267.8 123.3,267.8 118.5,273.6 127.1,283.1 121.4,293.6 121.4,299.4 107.0,308.9 100.4,319.4 109.9,324.2 121.4,322.3 130.0,311.8 135.7,312.7 150.0,322.3 152.9,320.4 151.0,313.7 153.9,311.8 195.9,318.5 196.9,313.7 223.6,286.0 223.6,264.0 238.9,254.4 249.4,256.4 247.5,263.0 251.3,268.8 251.3,273.6 258.0,278.3 259.9,283.1 263.8,284.1 276.2,271.6 277.1,266.9 284.8,261.1 284.8,255.4 290.5,250.6 329.7,262.1 339.2,260.2 345.9,262.1 353.6,256.4 361.2,263.0 374.6,263.0 380.3,256.4 380.3,245.8 384.2,240.1 388.9,239.2 397.5,242.0 402.3,238.2 398.5,228.6 404.2,221.0 390.8,215.3 381.3,200.0 379.4,189.5 364.1,178.0 352.6,163.7 345.9,144.6 345.9,128.3 351.7,112.1 364.1,109.2 368.9,111.1 370.8,109.2", "lx": 304.8, "ly": 196.2}, {"name": "Bakam", "points": "333.5,265.9 329.7,262.1 311.5,259.2 290.5,251.6 285.7,256.4 284.8,263.0 269.5,278.3 269.5,282.2 265.7,285.0 259.9,285.0 257.1,283.1 257.1,279.3 250.4,274.5 250.4,269.7 246.6,264.0 248.5,257.3 246.6,255.4 238.0,255.4 223.6,266.9 225.5,273.6 223.6,287.9 198.8,313.7 198.8,317.5 195.9,319.4 153.9,311.8 152.0,316.6 154.8,322.3 152.0,324.2 138.6,317.5 134.8,312.7 129.0,311.8 125.2,321.3 113.7,325.2 97.5,320.4 87.9,324.2 81.2,321.3 78.4,324.2 77.4,331.8 84.1,336.6 82.2,347.1 92.7,358.6 100.4,373.9 109.9,381.5 140.5,395.9 146.2,401.6 153.9,400.6 161.5,403.5 169.2,398.7 192.1,399.7 208.3,387.3 215.0,387.3 231.3,398.7 235.1,396.8 236.0,391.1 239.9,388.2 250.4,391.1 257.1,397.8 261.8,394.9 268.5,397.8 275.2,390.1 284.8,389.2 292.4,381.5 305.8,374.8 313.4,364.3 313.4,360.5 318.2,357.6 323.0,359.6 333.5,345.2 332.6,333.8 326.8,321.3 326.8,313.7 322.0,308.9 329.7,287.9 326.8,273.6", "lx": 256.1, "ly": 337.6}, {"name": "Pemali", "points": "382.2,259.2 374.6,264.0 361.2,264.0 352.6,257.3 345.0,264.0 336.4,262.1 333.5,265.0 334.5,268.8 327.8,275.5 330.6,287.9 323.0,307.0 328.7,312.7 333.5,309.9 373.6,311.8 377.5,308.9 385.1,308.9 388.9,311.8 388.9,325.2 385.1,328.0 345.0,328.0 341.2,326.1 331.6,329.9 334.5,346.2 324.9,360.5 318.2,358.6 314.4,365.3 332.6,385.4 339.2,389.2 347.8,375.8 359.3,365.3 361.2,353.8 369.8,340.4 373.6,337.6 382.2,342.4 393.7,342.4 397.5,338.5 398.5,329.0 403.3,325.2 406.1,313.7 412.8,309.9 412.8,303.2 409.0,296.5 404.2,295.5 399.4,300.3 390.8,298.4 390.8,294.6 396.6,289.8 396.6,284.1 388.0,276.4 384.2,267.8 385.1,262.1", "lx": 355.5, "ly": 286.9}, {"name": "Sungailiat", "points": "386.1,238.2 379.4,246.8 382.2,251.6 381.3,255.4 386.1,260.2 386.1,269.7 397.5,283.1 397.5,290.8 391.8,296.5 400.4,298.4 407.1,293.6 413.8,301.3 413.8,310.8 407.1,314.6 407.1,320.4 399.4,329.9 399.4,334.7 405.2,340.4 413.8,343.3 412.8,352.9 423.3,363.4 440.5,366.2 448.2,372.0 457.7,372.0 462.5,366.2 465.4,344.3 480.7,331.8 481.6,325.2 473.0,318.5 470.2,310.8 458.7,313.7 453.0,309.9 428.1,308.9 424.3,304.1 424.3,296.5 427.2,292.7 436.7,289.8 426.2,269.7 426.2,262.1 432.9,255.4 416.6,247.8 406.1,236.3 398.5,242.0 392.8,242.0", "lx": 439.6, "ly": 337.6}, {"name": "Puding Besar", "points": "341.2,391.1 326.8,381.5 314.4,366.2 304.8,377.7 296.2,380.6 284.8,390.1 276.2,391.1 274.3,395.9 268.5,398.7 262.8,395.9 257.1,397.8 248.5,391.1 239.9,389.2 236.0,394.0 236.0,397.8 231.3,399.7 213.1,387.3 208.3,388.2 193.0,400.6 174.9,401.6 169.2,399.7 160.6,404.5 152.9,401.6 145.3,403.5 140.5,408.3 140.5,423.6 133.8,434.1 123.3,435.0 101.3,444.6 97.5,448.4 108.0,451.3 111.8,456.1 109.9,459.9 100.4,462.8 98.4,466.6 101.3,473.3 110.9,482.8 120.4,480.0 127.1,484.7 127.1,487.6 121.4,492.4 124.2,498.1 110.9,513.4 117.6,519.1 149.1,529.6 156.7,537.3 163.4,533.5 175.8,534.4 183.5,520.1 183.5,517.2 175.8,511.5 176.8,507.7 196.9,510.5 205.5,505.8 198.8,499.1 189.2,499.1 179.7,495.2 174.9,489.5 177.8,484.7 175.8,476.1 181.6,470.4 194.0,469.4 198.8,462.8 206.4,461.8 214.1,457.0 217.9,458.9 222.7,454.2 229.4,457.0 235.1,456.1 239.9,463.7 248.5,463.7 279.0,438.9 289.6,438.9 310.6,429.3 316.3,429.3 325.9,424.5 338.3,423.6 340.2,421.7 339.2,415.0 345.0,407.3 344.0,401.6 340.2,397.8", "lx": 173.0, "ly": 437.0}, {"name": "Merawang", "points": "372.7,339.5 363.1,352.9 357.4,370.1 348.8,376.8 343.1,385.4 342.1,396.8 346.9,409.2 340.2,417.8 343.1,421.7 342.1,437.0 335.4,442.7 324.0,445.6 319.2,451.3 334.5,454.2 340.2,462.8 350.7,461.8 362.2,464.7 380.3,457.0 393.7,461.8 403.3,462.8 407.1,460.8 412.8,464.7 417.6,461.8 414.7,458.9 415.7,456.1 421.4,456.1 436.7,447.5 445.3,458.0 445.3,464.7 434.8,473.3 436.7,478.0 440.5,478.0 445.3,470.4 452.0,466.6 458.7,468.5 462.5,462.8 463.5,455.1 453.0,405.4 453.0,388.2 456.8,375.8 444.4,371.0 440.5,367.2 420.5,363.4 410.9,353.8 412.8,345.2 410.9,342.4 399.4,338.5 392.8,343.3 387.0,344.3", "lx": 397.5, "ly": 409.2}, {"name": "Mendo Barat", "points": "340.2,424.5 324.0,426.4 316.3,431.2 312.5,430.3 306.8,434.1 301.0,434.1 291.5,439.8 279.0,440.8 250.4,464.7 242.7,466.6 238.0,464.7 232.2,457.0 224.6,456.1 217.9,459.9 215.0,458.0 207.4,462.8 201.6,462.8 198.8,470.4 188.3,476.1 182.5,472.3 176.8,477.1 179.7,484.7 176.8,490.5 180.6,494.3 198.8,498.1 207.4,506.7 195.0,512.4 188.3,512.4 178.7,507.7 176.8,509.6 184.4,515.3 182.5,528.7 175.8,535.4 164.4,534.4 157.7,540.2 158.6,552.6 152.9,565.0 157.7,574.6 157.7,578.4 152.9,584.1 153.9,595.6 162.5,608.0 171.1,615.6 173.9,628.1 184.4,636.7 186.4,641.4 183.5,657.7 174.9,667.2 169.2,678.7 171.1,681.6 184.4,669.2 194.0,669.2 202.6,662.5 210.2,662.5 217.9,657.7 233.2,658.6 243.7,663.4 246.6,660.6 248.5,649.1 262.8,635.7 263.8,625.2 276.2,619.5 275.2,610.9 260.9,603.2 256.1,596.5 256.1,591.8 261.8,587.9 260.9,578.4 265.7,569.8 268.5,568.8 290.5,579.3 297.2,579.3 302.0,575.5 310.6,579.3 322.0,572.6 343.1,567.9 345.9,561.2 358.4,552.6 363.1,544.9 388.0,535.4 388.9,523.0 401.4,514.4 400.4,507.7 391.8,501.9 381.3,501.9 361.2,488.6 365.0,483.8 365.0,478.0 362.2,475.2 363.1,471.4 359.3,463.7 341.2,463.7 332.6,454.2 319.2,452.2 322.0,445.6 332.6,442.7 341.2,437.0 342.1,426.4", "lx": 299.1, "ly": 512.4}]};
+
+        // Palet Heatmap Kontras Tinggi (agar sangat jelas di proyektor & tidak menyatu dengan warna laut)
+        const MAP_COLOR_RAMPS = {
+            heat:   ['#fef08a', '#facc15', '#f97316', '#dc2626', '#991b1b'],
+            green:  ['#bbf7d0', '#4ade80', '#16a34a', '#15803d', '#14532d'],
+            blue:   ['#bae6fd', '#38bdf8', '#0284c7', '#1d4ed8', '#1e3a8a']
+        };
+
+        function getChoroplethColor(value, minPositive, maxVal, rampKey, isDark) {
+            if (!value || value <= 0 || !maxVal || maxVal <= 0) {
+                return isDark ? '#334155' : '#f1f5f9';
+            }
+            const ramp = MAP_COLOR_RAMPS[rampKey] || MAP_COLOR_RAMPS.heat;
+            if (maxVal === minPositive) return ramp[3];
+            const ratio = Math.max(0, Math.min(1, (value - minPositive) / (maxVal - minPositive)));
+            const idx = Math.min(ramp.length - 1, Math.floor(ratio * ramp.length));
+            return ramp[idx];
+        }
+
+        function getMapLabelColors(fillHex) {
+            const darkFills = ['#f97316', '#dc2626', '#991b1b', '#16a34a', '#15803d', '#14532d', '#0284c7', '#1d4ed8', '#1e3a8a', '#334155'];
+            const isDarkFill = darkFills.includes((fillHex || '').toLowerCase());
+            if (isDarkFill) {
+                return { text: '#ffffff', halo: 'rgba(15, 23, 42, 0.85)' };
+            }
+            return { text: '#0f172a', halo: 'rgba(255, 255, 255, 0.94)' };
+        }
+
+        function formatMapShortValue(val, metricType) {
+            const num = Number(val) || 0;
+            if (metricType === 'investasi' || metricType === 'inv') {
+                if (num <= 0) return 'Rp 0';
+                if (num >= 1e12) return (num / 1e12).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' T';
+                if (num >= 1e9)  return (num / 1e9).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' M';
+                if (num >= 1e6)  return (num / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 0 }) + ' Jt';
+                return formatRupiah(num);
+            }
+            return formatNumber(num);
+        }
+
+        function setLkpmMapMetric(metric) {
+            CURRENT_LKPM_MAP_METRIC = metric;
+            ['inv', 'lap', 'tki'].forEach(m => {
+                const btn = document.getElementById('btn-map-lkpm-' + m);
+                if (btn) {
+                    btn.className = (m === metric) ? 'btn btn-success active' : 'btn btn-outline-success';
+                }
+            });
+            renderRealisasiLKPM();
+        }
+
+        function renderDashboardBangkaMap(selectedKec, selectedTahun) {
+            const kecSource = (DASHBOARD_MAP_KEC_DATA && Object.keys(DASHBOARD_MAP_KEC_DATA).length > 0)
+                ? DASHBOARD_MAP_KEC_DATA
+                : (GLOBAL_DATA && GLOBAL_DATA.kecamatan ? GLOBAL_DATA.kecamatan : {});
+
+            const selectedSkala = document.getElementById('filter-skala')?.value || 'ALL';
+            const unifiedKblis = getSelectedUnifiedKbliGroups();
+            const kwVal = (document.getElementById('filter-keyword')?.value || '').trim();
+
+            const scopeParts = [];
+            scopeParts.push(selectedTahun === 'ALL' ? 'Semua Tahun' : ('Tahun ' + selectedTahun));
+            if (selectedSkala !== 'ALL') scopeParts.push(selectedSkala);
+            if (unifiedKblis.length === 1) {
+                const lbl = unifiedKblis[0].displayLabel;
+                scopeParts.push(lbl.length > 34 ? (lbl.substring(0, 34) + '...') : lbl);
+            } else if (unifiedKblis.length > 1) {
+                scopeParts.push(unifiedKblis.length + ' KBLI Dipilih');
+            } else if (kwVal !== '') {
+                scopeParts.push('KBLI: "' + kwVal + '"');
+            } else {
+                scopeParts.push('Semua KBLI');
+            }
+            const scopeBadge = document.getElementById('dash-map-scope-badge');
+            if (scopeBadge) scopeBadge.textContent = scopeParts.join(' • ');
+
+            const metricMeta = {
+                investasi: { label: 'Rencana Investasi', unit: 'Rp', ramp: 'heat' },
+                proyek:    { label: 'Jumlah Proyek / Usaha', unit: 'Proyek', ramp: 'green' },
+                tki:       { label: 'Rencana Serapan TKI', unit: 'Orang', ramp: 'blue' }
+            }[CURRENT_CHART_METRIC] || { label: 'Rencana Investasi', unit: 'Rp', ramp: 'heat' };
+
+            renderBangkaChoroplethMap({
+                mode: 'dashboard',
+                containerId: 'dash-bangka-map-container',
+                wrapperId: 'dash-map-wrapper',
+                tooltipId: 'dash-map-tooltip',
+                legendId: 'dash-map-legend',
+                selectedBoxId: 'dash-map-selected-box',
+                rankListId: 'dash-map-rank-list',
+                kecDataMap: kecSource,
+                selectedKec: selectedKec || 'ALL',
+                metricKey: CURRENT_CHART_METRIC,
+                metricLabel: metricMeta.label,
+                metricUnit: metricMeta.unit,
+                rampKey: metricMeta.ramp,
+                onSelectKec: (namaKec) => toggleKecamatanQuickFilter(namaKec),
+                onResetKec: () => {
+                    const sel = document.getElementById('filter-kecamatan');
+                    if (sel) sel.value = 'ALL';
+                    applyFilters();
+                }
+            });
+        }
+
+        function renderLkpmBangkaMap(kecStats, selectedKec, scopeText) {
+            const scopeBadge = document.getElementById('lkpm-map-scope-badge');
+            if (scopeBadge) scopeBadge.textContent = scopeText || 'Semua Periode';
+
+            const metricMeta = {
+                inv: { label: 'Realisasi Investasi (LKPM)', unit: 'Rp', ramp: 'heat' },
+                lap: { label: 'Jumlah Laporan LKPM', unit: 'Laporan', ramp: 'green' },
+                tki: { label: 'Realisasi Serapan TKI', unit: 'Orang', ramp: 'blue' }
+            }[CURRENT_LKPM_MAP_METRIC] || { label: 'Realisasi Investasi (LKPM)', unit: 'Rp', ramp: 'heat' };
+
+            renderBangkaChoroplethMap({
+                mode: 'lkpm',
+                containerId: 'lkpm-bangka-map-container',
+                wrapperId: 'lkpm-map-wrapper',
+                tooltipId: 'lkpm-map-tooltip',
+                legendId: 'lkpm-map-legend',
+                selectedBoxId: 'lkpm-map-selected-box',
+                rankListId: 'lkpm-map-rank-list',
+                kecDataMap: kecStats || {},
+                selectedKec: selectedKec || 'ALL',
+                metricKey: CURRENT_LKPM_MAP_METRIC,
+                metricLabel: metricMeta.label,
+                metricUnit: metricMeta.unit,
+                rampKey: metricMeta.ramp,
+                onSelectKec: (namaKec) => toggleLkpmKecFilter(namaKec),
+                onResetKec: () => {
+                    const sel = document.getElementById('lkpm-filter-kec');
+                    if (sel) sel.value = 'ALL';
+                    renderRealisasiLKPM();
+                }
+            });
+        }
+
+        function renderBangkaChoroplethMap(cfg) {
+            const container = document.getElementById(cfg.containerId);
+            const wrapper = document.getElementById(cfg.wrapperId);
+            const tooltip = document.getElementById(cfg.tooltipId);
+            const legendEl = document.getElementById(cfg.legendId);
+            const selectedBox = document.getElementById(cfg.selectedBoxId);
+            const rankListEl = document.getElementById(cfg.rankListId);
+            if (!container) return;
+
+            const isDark = document.body.classList.contains('dark-mode');
+            const isLkpm = (cfg.mode === 'lkpm');
+            const filterId = 'landShadow-' + cfg.mode;
+
+            const statsArr = BANGKA_MAP_GEO.kecamatans.map(geo => {
+                const raw = (cfg.kecDataMap && cfg.kecDataMap[geo.name]) ? cfg.kecDataMap[geo.name] : {};
+                const invVal = Number(isLkpm ? raw.inv : raw.investasi) || 0;
+                const countVal = Number(isLkpm ? raw.lap : raw.proyek) || 0;
+                const tkiVal = Number(raw.tki) || 0;
+                const activeVal = (cfg.metricKey === 'investasi' || cfg.metricKey === 'inv')
+                    ? invVal
+                    : ((cfg.metricKey === 'proyek' || cfg.metricKey === 'lap') ? countVal : tkiVal);
+                return {
+                    name: geo.name,
+                    points: geo.points,
+                    lx: geo.lx,
+                    ly: geo.ly,
+                    inv: invVal,
+                    count: countVal,
+                    tki: tkiVal,
+                    val: activeVal
+                };
+            });
+
+            const sortedForRank = [...statsArr].sort((a, b) => (b.val - a.val) || (b.inv - a.inv) || a.name.localeCompare(b.name));
+            const rankMap = {};
+            sortedForRank.forEach((it, idx) => { rankMap[it.name] = idx + 1; });
+
+            const totalActiveVal = statsArr.reduce((acc, it) => acc + it.val, 0);
+            const positiveVals = statsArr.map(it => it.val).filter(v => v > 0);
+            const minPos = positiveVals.length > 0 ? Math.min(...positiveVals) : 0;
+            const maxVal = positiveVals.length > 0 ? Math.max(...positiveVals) : 0;
+
+            const kecPolysSvg = statsArr.map(item => {
+                const fillHex = getChoroplethColor(item.val, minPos, maxVal, cfg.rampKey, isDark);
+                const isSel = (cfg.selectedKec === item.name);
+                return `<polygon class="kec-poly ${isSel ? 'active-kec' : ''}" data-kec="${escapeHtml(item.name)}" points="${item.points}" fill="${fillHex}"></polygon>`;
+            }).join('');
+
+            const kecLabelsSvg = statsArr.map(item => {
+                const fillHex = getChoroplethColor(item.val, minPos, maxVal, cfg.rampKey, isDark);
+                const lc = getMapLabelColors(fillHex);
+                const shortVal = formatMapShortValue(item.val, cfg.metricKey);
+                return `
+                    <g class="kec-label-group">
+                        <text class="kec-label-name" x="${item.lx}" y="${item.ly}" fill="${lc.text}" stroke="${lc.halo}">${escapeHtml(item.name)}</text>
+                        <text class="kec-label-val" x="${item.lx}" y="${item.ly + 14}" fill="${lc.text}" stroke="${lc.halo}">${escapeHtml(shortVal)}</text>
+                    </g>
+                `;
+            }).join('');
+
+            const insetBg = isDark ? 'rgba(15, 23, 42, 0.88)' : 'rgba(255, 255, 255, 0.92)';
+            const insetBorder = isDark ? '#334155' : '#94a3b8';
+            const insetIslandFill = isDark ? '#334155' : '#cbd5e1';
+            const insetTitleFill = isDark ? '#e2e8f0' : '#1e3c72';
+
+            container.innerHTML = `
+                <svg class="bangka-map-svg" viewBox="${BANGKA_MAP_GEO.viewBox}" role="img" aria-label="Peta Administrasi Interaktif 8 Kecamatan Kabupaten Bangka">
+                    <defs>
+                        <filter id="${filterId}" x="-6%" y="-6%" width="114%" height="114%">
+                            <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.22"/>
+                        </filter>
+                    </defs>
+
+                    <!-- Siluet Daratan Pulau Bangka Sekitarnya (Bangka Barat, Kota Pangkalpinang, Bangka Tengah) -->
+                    <g filter="url(#${filterId})">
+                        <polygon class="bangka-neighbor-land" points="${BANGKA_MAP_GEO.mainlandPoints}"></polygon>
+                    </g>
+
+                    <!-- Poligon Kontur Resmi 8 Kecamatan Kabupaten Bangka -->
+                    <g class="bangka-kec-layer">
+                        ${kecPolysSvg}
+                    </g>
+
+                    <!-- Keterangan Perairan & Kabupaten/Kota Tetangga -->
+                    <text class="map-water-label" x="78" y="182" text-anchor="middle">TELUK KELABAT</text>
+                    <text class="map-water-label" x="478" y="218" text-anchor="middle">SELAT KARIMATA</text>
+                    <text class="map-water-label" x="88" y="618" text-anchor="middle">SELAT BANGKA</text>
+                    <text class="map-border-note" x="62" y="348" text-anchor="middle" transform="rotate(-90 62 348)">Kab. Bangka Barat</text>
+                    <text class="map-border-note" x="458" y="538" text-anchor="middle">Kota Pangkalpinang</text>
+                    <text class="map-border-note" x="424" y="646" text-anchor="middle">Kab. Bangka Tengah</text>
+
+                    <!-- Label Nama Kecamatan & Nilai Ringkas -->
+                    <g class="bangka-label-layer">
+                        ${kecLabelsSvg}
+                    </g>
+
+                    <!-- Peta Mini (Inset) Pulau Bangka Utuh (Hijau Alami + Kotak Fokus Standar BPS/Bappeda) -->
+                    <g transform="translate(414, 14)">
+                        <rect x="0" y="0" width="134" height="146" rx="10" fill="${insetBg}" stroke="${insetBorder}" stroke-width="1.2"/>
+                        <text x="67" y="15" font-size="8.5" font-weight="700" text-anchor="middle" fill="${insetTitleFill}" letter-spacing="0.4">PULAU BANGKA</text>
+                        <!-- Kontur Garis Pantai Asli Pulau Bangka Berwarna Hijau Alami -->
+                        <polygon points="26.4,30.4 26.4,31.4 23.4,33.9 23.9,34.4 23.4,35.4 23.9,36.4 27.4,39.4 26.4,41.9 22.9,45.4 18.5,47.9 14.5,48.9 10.0,51.8 10.5,52.3 10.0,53.3 10.0,58.8 17.0,58.3 19.0,60.3 20.5,63.3 21.4,63.3 22.9,61.8 24.4,61.3 24.9,61.8 27.4,61.8 27.9,61.3 29.9,61.8 32.4,59.8 35.9,58.8 39.4,61.8 39.9,61.3 41.4,61.8 42.4,61.3 42.9,61.8 47.3,61.8 48.3,62.3 51.3,65.3 50.8,69.8 53.3,72.8 53.3,74.2 52.3,75.2 52.3,77.2 54.3,79.7 57.8,80.7 59.8,82.7 60.3,84.2 59.8,86.7 57.8,89.7 57.3,93.2 57.8,93.7 57.8,95.6 58.8,97.1 58.8,98.6 61.3,102.1 61.8,104.1 62.3,103.6 63.8,104.6 69.7,105.1 73.7,107.6 75.7,107.6 78.7,109.1 81.2,109.1 84.2,111.6 84.2,112.6 85.2,113.6 87.1,113.6 87.6,113.1 90.1,113.6 91.1,114.6 91.1,115.6 94.1,118.0 94.6,121.0 95.6,122.0 98.1,121.5 99.6,120.0 101.1,120.5 103.1,120.0 104.6,121.0 109.0,120.5 109.5,120.0 109.0,118.0 109.5,116.1 108.6,115.1 109.5,114.1 114.5,117.0 117.5,117.5 118.5,116.6 118.0,116.1 120.0,113.1 120.0,111.6 116.5,110.6 114.0,108.6 113.0,108.6 110.0,110.6 109.0,109.6 110.0,108.1 109.0,107.6 108.6,109.1 109.5,110.6 108.6,112.6 106.6,114.6 105.6,113.6 104.6,114.1 101.6,113.1 100.6,112.1 101.1,106.6 106.1,95.6 111.0,90.7 111.5,91.2 113.0,89.7 114.0,90.2 115.0,89.2 112.0,88.2 109.5,88.2 107.1,87.2 104.6,87.2 97.1,85.2 95.1,85.2 91.6,83.2 90.1,83.7 89.6,83.2 87.1,83.2 85.2,82.2 80.2,77.2 80.2,75.7 78.2,73.2 78.2,71.3 77.7,70.8 78.2,70.3 74.7,62.8 74.7,61.3 73.7,59.3 74.2,57.3 73.2,53.8 73.7,53.3 73.7,50.4 74.7,49.4 75.2,47.4 74.7,46.4 73.2,45.9 71.7,44.4 71.2,41.9 69.7,40.4 69.7,39.4 65.2,33.9 65.2,31.4 66.2,30.4 66.2,29.0 63.3,27.0 60.3,27.0 58.8,25.5 58.8,24.0 56.8,24.0 55.8,25.0 53.3,25.0 52.8,25.5 47.3,25.5 46.3,25.0 46.8,29.0 47.8,29.9 47.8,31.9 49.3,33.4 48.3,35.9 48.8,37.4 50.3,38.9 47.8,40.9 45.8,40.9 43.3,38.9 42.9,36.4 45.8,33.9 45.8,32.9 42.9,32.9 41.4,31.4 41.4,29.9 40.4,29.0 40.4,27.5 39.4,25.5 37.4,25.5 35.9,27.5 30.9,27.5 28.4,29.9"
+                                 fill="${isDark ? '#15803d' : '#4ade80'}" stroke="${isDark ? '#86efac' : '#166534'}" stroke-width="0.95" stroke-linejoin="round"/>
+                        <!-- Kotak Fokus (Bounding Box) Area Peta Utama Kabupaten Bangka -->
+                        <rect x="32.9" y="21.5" width="40.8" height="44.8" rx="2.5"
+                              fill="rgba(239, 68, 68, 0.14)" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 1.5"/>
+                        <!-- Legenda Kotak Fokus & Arah Utara -->
+                        <rect x="11" y="128.5" width="11" height="8" rx="1.5" fill="rgba(239, 68, 68, 0.16)" stroke="#dc2626" stroke-width="1.3"/>
+                        <text x="26" y="135.5" font-size="7.8" font-weight="700" fill="${insetTitleFill}">Fokus: Kab. Bangka</text>
+                        <g transform="translate(116, 35)">
+                            <polygon points="0,-8 3,2 0,0 -3,2" fill="#dc2626"/>
+                            <polygon points="0,8 3,2 0,0 -3,2" fill="#94a3b8"/>
+                            <text x="0" y="-9.5" font-size="6.8" font-weight="700" text-anchor="middle" fill="${insetTitleFill}">U</text>
+                        </g>
+                    </g>
+                </svg>
+            `;
+
+            const statsByName = {};
+            statsArr.forEach(s => { statsByName[s.name] = s; });
+
+            container.querySelectorAll('.kec-poly').forEach(poly => {
+                const kecName = poly.getAttribute('data-kec');
+                const st = statsByName[kecName];
+                if (!st) return;
+
+                poly.addEventListener('mouseenter', (evt) => {
+                    if (!tooltip || !wrapper) return;
+                    const sharePct = totalActiveVal > 0 ? ((st.val / totalActiveVal) * 100).toFixed(1) : '0.0';
+                    const rankNo = rankMap[kecName] || '-';
+                    const countLbl = isLkpm ? 'Laporan LKPM' : 'Proyek / Usaha';
+                    const invLbl = isLkpm ? 'Realisasi Investasi' : 'Rencana Investasi';
+
+                    tooltip.innerHTML = `
+                        <div class="d-flex justify-content-between align-items-center mb-1 pb-1 border-bottom border-secondary">
+                            <strong class="text-warning">Kec. ${escapeHtml(kecName)}</strong>
+                            <span class="badge bg-primary" style="font-size:0.65rem;">Peringkat #${rankNo}</span>
+                        </div>
+                        <div><span class="text-white-50">${invLbl}:</span> <b class="text-info">${formatCompactRupiah(st.inv)}</b></div>
+                        <div><span class="text-white-50">${countLbl}:</span> <b>${formatNumber(st.count)}</b></div>
+                        <div><span class="text-white-50">Tenaga Kerja (TKI):</span> <b>${formatNumber(st.tki)} Orang</b></div>
+                        <div class="mt-1 pt-1 border-top border-secondary text-white-50" style="font-size:0.7rem;">
+                            Kontribusi (${escapeHtml(cfg.metricLabel)}): <b class="text-warning">${sharePct}%</b> &bull; Klik untuk filter
+                        </div>
+                    `;
+                    tooltip.style.display = 'block';
+                    positionMapTooltip(evt, wrapper, tooltip);
+                });
+
+                poly.addEventListener('mousemove', (evt) => {
+                    if (tooltip && wrapper) positionMapTooltip(evt, wrapper, tooltip);
+                });
+
+                poly.addEventListener('mouseleave', () => {
+                    if (tooltip) tooltip.style.display = 'none';
+                });
+
+                poly.addEventListener('click', () => {
+                    if (tooltip) tooltip.style.display = 'none';
+                    if (typeof cfg.onSelectKec === 'function') cfg.onSelectKec(kecName);
+                });
+            });
+
+            if (legendEl) {
+                const ramp = MAP_COLOR_RAMPS[cfg.rampKey] || MAP_COLOR_RAMPS.heat;
+                const zeroColor = isDark ? '#334155' : '#f1f5f9';
+                const swatches = ramp.map(c => `<span class="map-legend-swatch" style="background:${c};"></span>`).join('');
+                legendEl.innerHTML = `
+                    <div class="d-flex align-items-center flex-wrap gap-1">
+                        <span class="fw-semibold me-1">Skala ${escapeHtml(cfg.metricLabel)}:</span>
+                        <span class="map-legend-swatch me-1" style="background:${zeroColor};" title="0 / Tidak ada data"></span><span class="me-2">0</span>
+                        <span>Rendah</span>
+                        <span class="d-inline-flex gap-1 mx-1">${swatches}</span>
+                        <span>Tinggi (${escapeHtml(formatMapShortValue(maxVal, cfg.metricKey))})</span>
+                    </div>
+                    <span class="fst-italic" style="font-size:0.72rem;">Sumber Peta: </span>
+                `;
+            }
+
+            if (selectedBox) {
+                const countLbl = isLkpm ? 'Laporan LKPM' : 'Proyek Usaha';
+                const invLbl = isLkpm ? 'Realisasi Investasi' : 'Rencana Investasi';
+
+                if (cfg.selectedKec && cfg.selectedKec !== 'ALL' && statsByName[cfg.selectedKec]) {
+                    const sel = statsByName[cfg.selectedKec];
+                    const sharePct = totalActiveVal > 0 ? ((sel.val / totalActiveVal) * 100).toFixed(1) : '0.0';
+                    selectedBox.innerHTML = `
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                            <div>
+                                <span class="badge bg-warning text-dark mb-1"><i class="fas fa-map-pin me-1"></i>Wilayah Terpilih (#${rankMap[sel.name]})</span>
+                                <h6 class="fw-bold text-primary mb-0">Kecamatan ${escapeHtml(sel.name)}</h6>
+                            </div>
+                            <button type="button" class="btn btn-xs btn-outline-danger py-0 px-2" style="font-size:0.72rem;" id="${cfg.containerId}-reset-btn">
+                                <i class="fas fa-times me-1"></i>Reset Wilayah
+                            </button>
+                        </div>
+                        <div class="row g-2 small">
+                            <div class="col-6">
+                                <div class="text-muted" style="font-size:0.7rem;">${invLbl}</div>
+                                <div class="fw-bold text-success">${formatCompactRupiah(sel.inv)}</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-muted" style="font-size:0.7rem;">${countLbl} &amp; TKI</div>
+                                <div class="fw-bold">${formatNumber(sel.count)} &bull; ${formatNumber(sel.tki)} TKI</div>
+                            </div>
+                        </div>
+                        <div class="mt-2 pt-2 border-top small text-muted" style="font-size:0.73rem;">
+                            Porsi <b>${escapeHtml(cfg.metricLabel)}</b>: <b class="text-primary">${sharePct}%</b> dari total 8 Kecamatan Kab. Bangka.
+                        </div>
+                    `;
+                    const rBtn = document.getElementById(cfg.containerId + '-reset-btn');
+                    if (rBtn && typeof cfg.onResetKec === 'function') {
+                        rBtn.onclick = () => cfg.onResetKec();
+                    }
+                } else {
+                    const leader = sortedForRank[0];
+                    const leadShare = (leader && totalActiveVal > 0) ? ((leader.val / totalActiveVal) * 100).toFixed(1) : '0.0';
+                    const activeCount = positiveVals.length;
+                    selectedBox.innerHTML = `
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary"><i class="fas fa-crown me-1"></i>Konsentrasi Tertinggi</span>
+                            <span class="small text-muted">${activeCount} / 8 Kec. terisi</span>
+                        </div>
+                        <div class="small">
+                            ${leader && leader.val > 0
+                                ? `<b>Kec. ${escapeHtml(leader.name)}</b> memimpin indikator <b>${escapeHtml(cfg.metricLabel)}</b> sebesar <b class="text-success">${cfg.metricUnit === 'Rp' ? formatCompactRupiah(leader.val) : (formatNumber(leader.val) + ' ' + cfg.metricUnit)}</b> (<b>${leadShare}%</b>).`
+                                : `Belum ada data tercatat pada kombinasi filter aktif.`
+                            }
+                        </div>
+                    `;
+                }
+            }
+
+            if (rankListEl) {
+                rankListEl.innerHTML = sortedForRank.map((item, idx) => {
+                    const fillHex = getChoroplethColor(item.val, minPos, maxVal, cfg.rampKey, isDark);
+                    const isSel = (cfg.selectedKec === item.name);
+                    const sharePct = totalActiveVal > 0 ? ((item.val / totalActiveVal) * 100).toFixed(1) : '0.0';
+                    const valDisp = (cfg.metricKey === 'investasi' || cfg.metricKey === 'inv')
+                        ? formatCompactRupiah(item.val)
+                        : (formatNumber(item.val) + ' ' + cfg.metricUnit);
+
+                    return `
+                        <div class="map-rank-item ${isSel ? 'active-kec-item' : ''}" data-rank-kec="${escapeHtml(item.name)}" title="Klik untuk memfilter Kecamatan ${escapeHtml(item.name)}">
+                            <div class="d-flex align-items-center gap-2 text-truncate">
+                                <span class="badge bg-secondary bg-opacity-25 text-body" style="min-width:22px;">${idx + 1}</span>
+                                <span class="rounded-circle flex-shrink-0" style="width:11px; height:11px; background:${fillHex}; border:1px solid rgba(0,0,0,0.2);"></span>
+                                <span class="text-truncate">${escapeHtml(item.name)}</span>
+                            </div>
+                            <div class="text-end flex-shrink-0">
+                                <span class="fw-bold text-primary">${escapeHtml(valDisp)}</span>
+                                <small class="text-muted ms-1" style="font-size:0.7rem;">(${sharePct}%)</small>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                rankListEl.querySelectorAll('.map-rank-item').forEach(rowEl => {
+                    rowEl.onclick = () => {
+                        const kn = rowEl.getAttribute('data-rank-kec');
+                        if (kn && typeof cfg.onSelectKec === 'function') cfg.onSelectKec(kn);
+                    };
+                });
+            }
+        }
+
+        function positionMapTooltip(evt, wrapper, tooltip) {
+            const rect = wrapper.getBoundingClientRect();
+            const ttW = tooltip.offsetWidth || 220;
+            const ttH = tooltip.offsetHeight || 110;
+            let left = evt.clientX - rect.left + 14;
+            let top = evt.clientY - rect.top - 12;
+            if (left + ttW > rect.width - 8) left = Math.max(8, evt.clientX - rect.left - ttW - 14);
+            if (top + ttH > rect.height - 8) top = Math.max(8, rect.height - ttH - 8);
+            if (top < 8) top = 8;
+            tooltip.style.left = left + 'px';
+            tooltip.style.top = top + 'px';
         }
 
         function getDummyData() {
