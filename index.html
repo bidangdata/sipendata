@@ -240,7 +240,7 @@
             .visitor-strip-box { width: 100%; justify-content: space-around; padding: 12px 14px; }
         }
 
-        /* ================= PETA INTERAKTIF SVG KABUPATEN BANGKA (KONTUR RESMI BPS/BAPPEDA + INSET PULAU BANGKA) ================= */
+        /* ================= PETA INTERAKTIF SVG KABUPATEN BANGKA (KONTUR WILAYAH KABUPATEN BANGKA + INSET PULAU BANGKA) ================= */
         .bangka-map-wrapper {
             position: relative;
             background: linear-gradient(160deg, #e7f0f8 0%, #d6e4f0 100%);
@@ -746,7 +746,7 @@
                 <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
                     <div>
                         <h5 class="fw-bold mb-0"><i class="fas fa-map-marked-alt text-primary me-2"></i>Peta Sebaran Usaha/KBLI &amp; Rencana Investasi Kabupaten Bangka</h5>
-                        <small class="text-muted">Batas wilayah 8 kecamatan mengacu Peta Administrasi Kabupaten Bangka  — gradasi warna otomatis mengikuti filter <b>Tahun</b>, <b>Skala Usaha</b>, dan <b>KBLI</b> aktif</small>
+                        <small class="text-muted">Batas wilayah 8 kecamatan mengacu Peta Administrasi Kabupaten Bangka — gradasi warna otomatis mengikuti filter <b>Tahun</b>, <b>Skala Usaha</b>, dan <b>KBLI</b> aktif</small>
                     </div>
                     <div class="d-flex align-items-center flex-wrap gap-2 no-print">
                         <span class="badge bg-primary bg-opacity-10 text-primary border border-primary" id="dash-map-scope-badge">Semua Tahun • Semua KBLI</span>
@@ -1112,7 +1112,7 @@
                 <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
                     <div>
                         <h5 class="fw-bold mb-0"><i class="fas fa-map-marked-alt text-success me-2"></i>Peta Sebaran Realisasi Investasi &amp; Kepatuhan LKPM Kabupaten Bangka</h5>
-                        <small class="text-muted">Batas wilayah 8 kecamatan mengacu Peta Administrasi Kabupaten Bangka  — gradasi warna mengikuti filter <b>Tahun</b>, <b>Triwulan</b>, <b>Skala</b>, &amp; <b>PMDN/PMA</b></small>
+                        <small class="text-muted">Batas wilayah 8 kecamatan mengacu Peta Administrasi Kabupaten Bangka — gradasi warna mengikuti filter <b>Tahun</b>, <b>Triwulan</b>, <b>Skala</b>, &amp; <b>PMDN/PMA</b></small>
                     </div>
                     <div class="d-flex align-items-center flex-wrap gap-2 no-print">
                         <span class="badge bg-success bg-opacity-10 text-success border border-success" id="lkpm-map-scope-badge">Semua Periode</span>
@@ -1933,8 +1933,8 @@
 
     <script>
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzluuqxKRYkeHpWQ5K84l71lcRtHF_tCpuaoqRwpq0DGwM6AArDhgpvh2X29bqjnG_TpQ/exec'; 
-        const LOCAL_STORAGE_KEY = 'SIPENDATA_BANGKA_CACHE_V32';
-        const LEGACY_STORAGE_KEYS = ['SIPENDATA_BANGKA_CACHE_V31', 'SIPENDATA_BANGKA_CACHE_V30', 'SIPENDATA_BANGKA_CACHE_V29', 'SIPENDATA_BANGKA_CACHE_V28', 'SIPENDATA_BANGKA_CACHE_V27', 'SIPENDATA_BANGKA_CACHE_V26', 'SIPENDATA_BANGKA_CACHE_V25', 'SIPENDATA_BANGKA_CACHE_V24', 'SIPENDATA_BANGKA_CACHE_V23', 'SIPENDATA_BANGKA_CACHE_V22', 'SIPENDATA_BANGKA_CACHE_V21', 'SIPENDATA_BANGKA_CACHE_V20', 'SIPENDATA_BANGKA_CACHE_V19', 'SIPENDATA_BANGKA_CACHE_V18', 'SIPENDATA_BANGKA_CACHE_V17', 'SIPENDATA_BANGKA_CACHE_V14', 'SIPENDATA_BANGKA_CACHE_V13', 'MENDATA_BANGKA_CACHE_V12', 'MENDATA_BANGKA_CACHE_V11', 'MENDATA_BANGKA_CACHE_V10', 'MENDATA_BANGKA_CACHE_V9', 'MENDATA_BANGKA_CACHE_V8'];
+        const LOCAL_STORAGE_KEY = 'SIPENDATA_BANGKA_CACHE_V33';
+        const LEGACY_STORAGE_KEYS = ['SIPENDATA_BANGKA_CACHE_V32', 'SIPENDATA_BANGKA_CACHE_V31', 'SIPENDATA_BANGKA_CACHE_V30', 'SIPENDATA_BANGKA_CACHE_V29', 'SIPENDATA_BANGKA_CACHE_V28', 'SIPENDATA_BANGKA_CACHE_V27', 'SIPENDATA_BANGKA_CACHE_V26', 'SIPENDATA_BANGKA_CACHE_V25', 'SIPENDATA_BANGKA_CACHE_V24', 'SIPENDATA_BANGKA_CACHE_V23', 'SIPENDATA_BANGKA_CACHE_V22', 'SIPENDATA_BANGKA_CACHE_V21', 'SIPENDATA_BANGKA_CACHE_V20', 'SIPENDATA_BANGKA_CACHE_V19', 'SIPENDATA_BANGKA_CACHE_V18', 'SIPENDATA_BANGKA_CACHE_V17', 'SIPENDATA_BANGKA_CACHE_V14', 'SIPENDATA_BANGKA_CACHE_V13', 'MENDATA_BANGKA_CACHE_V12', 'MENDATA_BANGKA_CACHE_V11', 'MENDATA_BANGKA_CACHE_V10', 'MENDATA_BANGKA_CACHE_V9', 'MENDATA_BANGKA_CACHE_V8'];
         const DEFAULT_REQUIRED_YEARS = ['2026', '2025', '2024'];
 
         let GLOBAL_DATA = null;
@@ -2398,6 +2398,7 @@
             if (syncIcon) syncIcon.classList.add('fa-spin');
             showNotice('Menyinkronkan data terbaru dari Spreadsheet...', 'primary');
             fetchData(true);
+            loadAdminVisitorStats(false);
         }
 
         function fetchData(forceRefresh = false) {
@@ -2405,7 +2406,7 @@
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 16000);
 
-            fetch(url, { signal: controller.signal })
+            fetch(url + (url.includes('?') ? '&' : '?') + '_t=' + Date.now(), { signal: controller.signal, credentials: 'omit', cache: 'no-store', redirect: 'follow' })
                 .then(response => {
                     clearTimeout(timeoutId);
                     if (!response.ok) throw new Error('Response error');
@@ -6705,32 +6706,78 @@
             return 'desktop';
         }
 
+        function getTodayWibDateStr() {
+            try {
+                const now = new Date();
+                const wibMs = now.getTime() + (now.getTimezoneOffset() * 60000) + (7 * 3600000);
+                const wib = new Date(wibMs);
+                const y = wib.getUTCFullYear();
+                const m = String(wib.getUTCMonth() + 1).padStart(2, '0');
+                const d = String(wib.getUTCDate()).padStart(2, '0');
+                return `${y}-${m}-${d}`;
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function parseJsonSafeResponse(res) {
+            if (!res.ok) {
+                throw new Error('HTTP ' + res.status);
+            }
+            return res.text().then(txt => {
+                try {
+                    return JSON.parse(txt);
+                } catch (e) {
+                    throw new Error('Respons server bukan JSON: ' + (txt || '').slice(0, 120));
+                }
+            });
+        }
+
         function hydrateVisitorStatsFromCache() {
+            const todayWib = getTodayWibDateStr();
+            const currentMonthWib = todayWib ? todayWib.slice(0, 7) : '';
             const cached = safeStorageGet(VISITOR_STATS_CACHE_KEY);
             if (cached) {
                 try {
                     const parsed = JSON.parse(cached);
                     if (parsed && typeof parsed.total === 'number') {
-                        VISITOR_STATS_DATA = parsed;
-                        updatePublicVisitorStrip(parsed);
-                        updateAdminVisitorLauncherBadge(parsed);
+                        const normalized = { ...parsed };
+                        // Jika cache berasal dari tanggal kemarin (WIB), reset angka tampilan sementara Hari Ini ke 0
+                        if (todayWib && normalized.todayDate && normalized.todayDate !== todayWib) {
+                            normalized.hariIni = 0;
+                        }
+                        if (currentMonthWib && normalized.currentMonth && normalized.currentMonth !== currentMonthWib) {
+                            normalized.bulanIni = 0;
+                        }
+                        VISITOR_STATS_DATA = normalized;
+                        updatePublicVisitorStrip(normalized, false);
+                        updateAdminVisitorLauncherBadge(normalized);
                         return;
                     }
                 } catch (e) {}
             }
-            // Nilai awal tampilan sementara sebelum server merespons (< 1 detik)
+            // Nilai tampilan sementara sebelum server merespons (< 1-2 detik)
             const fallbackPreview = { hariIni: 0, bulanIni: 85, total: 470 };
-            updatePublicVisitorStrip(fallbackPreview);
+            updatePublicVisitorStrip(fallbackPreview, false);
         }
 
-        function updatePublicVisitorStrip(stats) {
+        function updatePublicVisitorStrip(stats, isLiveFromServer = false) {
             if (!stats) return;
             const elToday = document.getElementById('pub-vis-today');
             const elMonth = document.getElementById('pub-vis-month');
             const elTotal = document.getElementById('pub-vis-total');
+            const elNote = document.getElementById('pub-vis-note');
             if (elToday) elToday.textContent = formatNumber(stats.hariIni || 0);
             if (elMonth) elMonth.textContent = formatNumber(stats.bulanIni || 0);
             if (elTotal) elTotal.textContent = formatNumber(stats.total || 0);
+            if (elNote) {
+                if (isLiveFromServer) {
+                    const updTxt = stats.lastUpdatedWib ? ('Update: ' + stats.lastUpdatedWib) : 'Terhubung real-time';
+                    elNote.textContent = 'Terhubung ke server (' + updTxt + ')';
+                } else {
+                    elNote.textContent = 'Menyinkronkan data kunjungan real-time...';
+                }
+            }
         }
 
         function updateAdminVisitorLauncherBadge(stats) {
@@ -6740,7 +6787,45 @@
             }
         }
 
-        function logVisitorAccess(menuKey = 'dashboard', visitType = 'page') {
+        function applyVisitorStatsResponse(stats) {
+            if (!stats || typeof stats.total !== 'number') return;
+            VISITOR_STATS_DATA = stats;
+            safeStorageSet(VISITOR_STATS_CACHE_KEY, JSON.stringify(stats));
+            updatePublicVisitorStrip(stats, true);
+            updateAdminVisitorLauncherBadge(stats);
+            const visView = document.getElementById('admin-subview-visitors');
+            if (visView && visView.classList.contains('active')) {
+                renderAdminVisitorStats(stats);
+            }
+        }
+
+        function postVisitorApi(payloadObj, timeoutMs = 15000) {
+            const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+            const timerId = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+            const reqUrl = SCRIPT_URL + '?v=' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+            const fetchOpts = {
+                method: 'POST',
+                mode: 'cors',
+                credentials: 'omit',
+                redirect: 'follow',
+                cache: 'no-store',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payloadObj)
+            };
+            if (controller) fetchOpts.signal = controller.signal;
+
+            return fetch(reqUrl, fetchOpts)
+                .then(res => {
+                    if (timerId) clearTimeout(timerId);
+                    return parseJsonSafeResponse(res);
+                })
+                .catch(err => {
+                    if (timerId) clearTimeout(timerId);
+                    throw err;
+                });
+        }
+
+        function logVisitorAccess(menuKey = 'dashboard', visitType = 'page', attempt = 1) {
             const payload = {
                 action: 'log_visit',
                 menu: menuKey,
@@ -6748,52 +6833,50 @@
                 visitType: visitType
             };
 
-            fetch(SCRIPT_URL, {
-                method: 'POST',
-                redirect: 'follow',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify(payload)
-            })
-            .then(res => res.json())
-            .then(res => {
-                if (res && res.status === 'success' && res.stats) {
-                    VISITOR_STATS_DATA = res.stats;
-                    safeStorageSet(VISITOR_STATS_CACHE_KEY, JSON.stringify(res.stats));
-                    updatePublicVisitorStrip(res.stats);
-                    updateAdminVisitorLauncherBadge(res.stats);
-                    const visView = document.getElementById('admin-subview-visitors');
-                    if (visView && visView.classList.contains('active')) {
-                        renderAdminVisitorStats(res.stats);
-                    }
-                }
-            })
-            .catch(() => {
-                // Diamkan error jaringan agar tidak mengganggu tampilan utama pengguna
-            });
+            // Jeda ringan pada percobaan pertama agar tidak bentrok dengan fetchData() saat awal muat halaman
+            const delayMs = (attempt === 1 && visitType === 'page') ? 700 : 0;
+
+            setTimeout(() => {
+                postVisitorApi(payload, 15000)
+                    .then(res => {
+                        if (res && res.status === 'success' && res.stats) {
+                            applyVisitorStatsResponse(res.stats);
+                        } else if (attempt < 3) {
+                            setTimeout(() => logVisitorAccess(menuKey, visitType, attempt + 1), attempt * 1400);
+                        } else {
+                            // Fallback: minimal sinkronkan pembacaan angka terbaru dari server
+                            loadAdminVisitorStats(false);
+                        }
+                    })
+                    .catch(err => {
+                        console.warn('logVisitorAccess percobaan #' + attempt + ' gagal:', err);
+                        if (attempt < 3) {
+                            setTimeout(() => logVisitorAccess(menuKey, visitType, attempt + 1), attempt * 1600);
+                        } else {
+                            loadAdminVisitorStats(false);
+                        }
+                    });
+            }, delayMs);
         }
 
-        function loadAdminVisitorStats(showToast = false) {
-            fetch(SCRIPT_URL, {
-                method: 'POST',
-                redirect: 'follow',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({ action: 'get_visitor_stats' })
-            })
-            .then(res => res.json())
-            .then(res => {
-                if (res && res.status === 'success' && res.stats) {
-                    VISITOR_STATS_DATA = res.stats;
-                    safeStorageSet(VISITOR_STATS_CACHE_KEY, JSON.stringify(res.stats));
-                    updatePublicVisitorStrip(res.stats);
-                    updateAdminVisitorLauncherBadge(res.stats);
-                    renderAdminVisitorStats(res.stats);
-                    if (showToast) showNotice('Statistik pengunjung terbaru berhasil dimuat!', 'success');
-                }
-            })
-            .catch(err => {
-                console.error(err);
-                if (showToast) showNotice('Gagal memuat statistik pengunjung. Periksa koneksi internet.', 'warning');
-            });
+        function loadAdminVisitorStats(showToast = false, attempt = 1) {
+            postVisitorApi({ action: 'get_visitor_stats' }, 15000)
+                .then(res => {
+                    if (res && res.status === 'success' && res.stats) {
+                        applyVisitorStatsResponse(res.stats);
+                        if (showToast) showNotice('Statistik pengunjung terbaru berhasil dimuat!', 'success');
+                    } else if (attempt < 2) {
+                        setTimeout(() => loadAdminVisitorStats(showToast, attempt + 1), 1500);
+                    }
+                })
+                .catch(err => {
+                    console.warn('loadAdminVisitorStats gagal:', err);
+                    if (attempt < 2) {
+                        setTimeout(() => loadAdminVisitorStats(showToast, attempt + 1), 1500);
+                    } else if (showToast) {
+                        showNotice('Gagal memuat statistik pengunjung. Periksa koneksi internet.', 'warning');
+                    }
+                });
         }
 
         function formatIndonesianMonthLabel(yyyyMm) {
@@ -7253,7 +7336,7 @@
                         ${kecLabelsSvg}
                     </g>
 
-                    <!-- Peta Mini (Inset) Pulau Bangka Utuh (Hijau Alami + Kotak Fokus Standar BPS/Bappeda) -->
+                    <!-- Peta Mini (Inset) Pulau Bangka Utuh (Hijau Alami + Kotak Fokus Wilayah) -->
                     <g transform="translate(414, 14)">
                         <rect x="0" y="0" width="134" height="146" rx="10" fill="${insetBg}" stroke="${insetBorder}" stroke-width="1.2"/>
                         <text x="67" y="15" font-size="8.5" font-weight="700" text-anchor="middle" fill="${insetTitleFill}" letter-spacing="0.4">PULAU BANGKA</text>
@@ -7332,7 +7415,7 @@
                         <span class="d-inline-flex gap-1 mx-1">${swatches}</span>
                         <span>Tinggi (${escapeHtml(formatMapShortValue(maxVal, cfg.metricKey))})</span>
                     </div>
-                    <span class="fst-italic" style="font-size:0.72rem;">Sumber Peta: </span>
+                    <span class="fst-italic" style="font-size:0.72rem;"><i class="fas fa-mouse-pointer me-1"></i>Klik wilayah kecamatan untuk memfilter data</span>
                 `;
             }
 
