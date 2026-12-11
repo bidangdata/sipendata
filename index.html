@@ -1702,7 +1702,7 @@
                                 <div>
                                     <h6 class="fw-bold text-success mb-1"><i class="fas fa-chart-line me-2"></i>Analitik &amp; Statistik Kunjungan Portal SI PENDATA</h6>
                                     <p class="small text-muted mb-0">
-                                        Rekam jejak pemanfaatan portal secara real-time (WIB) tersimpan di sheet <b>Statistik_Pengunjung</b> — mencakup saldo awal rekap log eksekusi server 7 hari terakhir (<b>470 kunjungan</b>: 385 periode 27–30 Nov &amp; 85 periode 1–2 Des 2026) serta pencatatan otomatis harian tanpa pelacakan identitas pribadi (selaras UU PDP).
+                                        Rekam jejak pemanfaatan portal secara real-time (WIB) tersimpan di sheet <b>Statistik_Pengunjung</b> — pencatatan otomatis harian tanpa pelacakan identitas pribadi (selaras UU PDP).
                                     </p>
                                 </div>
                                 <button class="btn btn-sm btn-success fw-bold shadow-sm" onclick="exportVisitorStatsToExcel()">
@@ -1739,7 +1739,7 @@
                                     <div class="kpi-info w-100">
                                         <div class="kpi-title">Total Kunjungan</div>
                                         <div class="kpi-value" style="color: #d68910;" id="adm-vis-total">0</div>
-                                        <div class="kpi-sub" id="adm-vis-seed-note">Termasuk log awal 470</div>
+                                        <div class="kpi-sub" id="adm-vis-seed-note">Akumulasi pencatatan aktif</div>
                                     </div>
                                 </div>
                             </div>
@@ -1762,7 +1762,7 @@
                                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                                         <div>
                                             <h6 class="fw-bold mb-0"><i class="fas fa-chart-area text-success me-2"></i>Tren Kunjungan Harian Real-Time (30 Hari Terakhir)</h6>
-                                            <small class="text-muted">Menampilkan trafik harian sejak pencatat otomatis aktif (saldo awal log 7 hari ditampilkan terpisah pada tabel)</small>
+                                            <small class="text-muted">Menampilkan trafik kunjungan harian portal secara real-time (30 hari terakhir)</small>
                                         </div>
                                         <span class="badge bg-success bg-opacity-10 text-success border border-success" id="adm-vis-updated-badge">Siap</span>
                                     </div>
@@ -1774,7 +1774,7 @@
                             <div class="col-lg-4">
                                 <div class="card p-4 border h-100">
                                     <h6 class="fw-bold mb-1"><i class="fas fa-chart-pie text-primary me-2"></i>Menu Publik Paling Diakses</h6>
-                                    <small class="text-muted d-block mb-3">Sebaran akses menu sejak pencatat otomatis aktif</small>
+                                    <small class="text-muted d-block mb-3">Sebaran akses menu publik SI PENDATA</small>
                                     <div class="chart-container" style="height: 185px;">
                                         <canvas id="chartVisitorMenu"></canvas>
                                     </div>
@@ -1803,7 +1803,7 @@
                             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                                 <div>
                                     <h6 class="fw-bold mb-0"><i class="fas fa-table text-secondary me-2"></i>Rincian Log Kunjungan Harian (Sheet Statistik_Pengunjung)</h6>
-                                    <small class="text-muted">Seluruh baris tercatat termasuk saldo awal log eksekusi 7 hari terakhir</small>
+                                    <small class="text-muted">Rekam jejak seluruh kunjungan harian portal secara real-time (WIB)</small>
                                 </div>
                             </div>
                             <div class="table-responsive" style="max-height: 360px; overflow-y: auto;">
@@ -1914,7 +1914,7 @@
                     </div>
                 </div>
                 <div class="small text-muted mb-3" style="font-size: 0.74rem;">
-                    <span class="live-dot"></span>Statistik Kunjungan Real-Time SI PENDATA &bull; <span id="pub-vis-note">Tercatat otomatis (termasuk rekap log eksekusi server sejak 27 Nov 2026)</span>
+                    <span class="live-dot"></span>Statistik Kunjungan Real-Time SI PENDATA &bull; <span id="pub-vis-note">Tercatat otomatis real-time (selaras UU PDP)</span>
                 </div>
             </div>
 
@@ -1932,9 +1932,9 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script>
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw17ntqxuoSAASGySYMuwUfqFYxQcoQ7nAJBORRboKD32_qlOmNs9xjoNLXyBph7ivgCg/exec'; 
-        const LOCAL_STORAGE_KEY = 'SIPENDATA_BANGKA_CACHE_V33';
-        const LEGACY_STORAGE_KEYS = ['SIPENDATA_BANGKA_CACHE_V32', 'SIPENDATA_BANGKA_CACHE_V31', 'SIPENDATA_BANGKA_CACHE_V30', 'SIPENDATA_BANGKA_CACHE_V29', 'SIPENDATA_BANGKA_CACHE_V28', 'SIPENDATA_BANGKA_CACHE_V27', 'SIPENDATA_BANGKA_CACHE_V26', 'SIPENDATA_BANGKA_CACHE_V25', 'SIPENDATA_BANGKA_CACHE_V24', 'SIPENDATA_BANGKA_CACHE_V23', 'SIPENDATA_BANGKA_CACHE_V22', 'SIPENDATA_BANGKA_CACHE_V21', 'SIPENDATA_BANGKA_CACHE_V20', 'SIPENDATA_BANGKA_CACHE_V19', 'SIPENDATA_BANGKA_CACHE_V18', 'SIPENDATA_BANGKA_CACHE_V17', 'SIPENDATA_BANGKA_CACHE_V14', 'SIPENDATA_BANGKA_CACHE_V13', 'MENDATA_BANGKA_CACHE_V12', 'MENDATA_BANGKA_CACHE_V11', 'MENDATA_BANGKA_CACHE_V10', 'MENDATA_BANGKA_CACHE_V9', 'MENDATA_BANGKA_CACHE_V8'];
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxCYBnHf8e7NAJvr0f6Upe71CoY0d3zCZk86OY6lrfwPLD10xKdzh40srE8EqqQSY_p4A/exec'; // <-- GANTI / PASTE URL NEW DEPLOYMENT APPS SCRIPT v19 DI SINI
+        const LOCAL_STORAGE_KEY = 'SIPENDATA_BANGKA_CACHE_V34';
+        const LEGACY_STORAGE_KEYS = ['SIPENDATA_BANGKA_CACHE_V33', 'SIPENDATA_BANGKA_CACHE_V32', 'SIPENDATA_BANGKA_CACHE_V31', 'SIPENDATA_BANGKA_CACHE_V30', 'SIPENDATA_BANGKA_CACHE_V29', 'SIPENDATA_BANGKA_CACHE_V28', 'SIPENDATA_BANGKA_CACHE_V27', 'SIPENDATA_BANGKA_CACHE_V26', 'SIPENDATA_BANGKA_CACHE_V25', 'SIPENDATA_BANGKA_CACHE_V24', 'SIPENDATA_BANGKA_CACHE_V23', 'SIPENDATA_BANGKA_CACHE_V22', 'SIPENDATA_BANGKA_CACHE_V21', 'SIPENDATA_BANGKA_CACHE_V20', 'SIPENDATA_BANGKA_CACHE_V19', 'SIPENDATA_BANGKA_CACHE_V18', 'SIPENDATA_BANGKA_CACHE_V17', 'SIPENDATA_BANGKA_CACHE_V14', 'SIPENDATA_BANGKA_CACHE_V13', 'MENDATA_BANGKA_CACHE_V12', 'MENDATA_BANGKA_CACHE_V11', 'MENDATA_BANGKA_CACHE_V10', 'MENDATA_BANGKA_CACHE_V9', 'MENDATA_BANGKA_CACHE_V8'];
         const DEFAULT_REQUIRED_YEARS = ['2026', '2025', '2024'];
 
         let GLOBAL_DATA = null;
@@ -1961,7 +1961,7 @@
         let UNREPORTED_LKPM_CACHE = [];
         let UNREPORTED_LOADED = false;
         let CURRENT_ADMIN_TAB = 'tickets';
-        const VISITOR_STATS_CACHE_KEY = 'SIPENDATA_VISITOR_STATS_V2';
+        const VISITOR_STATS_CACHE_KEY = 'SIPENDATA_VISITOR_STATS_V3';
         let VISITOR_STATS_DATA = null;
         let LOGGED_MENUS_THIS_VISIT = new Set();
         let chartVisitorDailyInstance = null;
@@ -6757,7 +6757,7 @@
                 } catch (e) {}
             }
             // Nilai tampilan sementara sebelum server merespons (< 1-2 detik)
-            const fallbackPreview = { hariIni: 0, bulanIni: 85, total: 470 };
+            const fallbackPreview = { hariIni: 0, bulanIni: 165, total: 550 };
             updatePublicVisitorStrip(fallbackPreview, false);
         }
 
@@ -6896,7 +6896,8 @@
             setTxt('adm-vis-month', formatNumber(stats.bulanIni || 0));
             setTxt('adm-vis-month-label', formatIndonesianMonthLabel(stats.currentMonth));
             setTxt('adm-vis-total', formatNumber(stats.total || 0));
-            setTxt('adm-vis-seed-note', stats.seedTotal > 0 ? ('Termasuk saldo awal log ' + formatNumber(stats.seedTotal)) : 'Akumulasi pencatatan aktif');
+            const firstDailyDate = (Array.isArray(stats.daily) && stats.daily.length > 0) ? stats.daily[0].tanggal : '';
+            setTxt('adm-vis-seed-note', firstDailyDate ? ('Sejak ' + firstDailyDate + ' (WIB)') : 'Akumulasi pencatatan aktif');
             setTxt('adm-vis-updated-badge', stats.lastUpdatedWib ? ('Update: ' + stats.lastUpdatedWib) : 'Real-Time');
 
             const mob = Number(stats.mobile) || 0;
@@ -6961,9 +6962,8 @@
 
             if (typeof Chart === 'undefined') return;
 
-            // Chart 1: Tren Harian Real-Time (30 hari terakhir; pisahkan baris saldo awal 7 hari agar skala harian proporsional)
-            const realTimeDays = (Array.isArray(stats.daily) ? stats.daily : []).filter(r => !r.isSeed).slice(-30);
-            const chartDays = realTimeDays.length > 0 ? realTimeDays : (Array.isArray(stats.daily) ? stats.daily.slice(-30) : []);
+            // Chart 1: Tren Harian Real-Time (30 hari terakhir, menampilkan seluruh rangkaian harian secara utuh)
+            const chartDays = (Array.isArray(stats.daily) ? stats.daily : []).slice(-30);
 
             const ctxDaily = document.getElementById('chartVisitorDaily')?.getContext('2d');
             if (ctxDaily) {
