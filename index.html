@@ -608,28 +608,36 @@
         <!-- ================= 1. MENU PUBLIK 1: DASHBOARD UTAMA (SEBARAN USAHA/KBLI & RENCANA INVESTASI) ================= -->
         <div id="view-dashboard" class="app-view active">
             
-            <!-- PANEL FILTER DINAMIS -->
+            <!-- PANEL FILTER DINAMIS (2 BARIS SIMETRIS — RESPONSIF HP, TABLET & LAPTOP) -->
             <div class="filter-panel">
-                <div class="row g-2 align-items-end">
-                    <div class="col-6 col-md-2">
+                <div class="row g-2 align-items-end mb-2">
+                    <div class="col-6 col-md-3">
                         <label class="form-label small fw-bold text-muted mb-1"><i class="fas fa-calendar-alt me-1 text-danger"></i> Periode Tahun</label>
                         <select class="form-select form-select-sm border bg-light" id="filter-tahun" onchange="applyFilters()">
                             <option value="ALL">Semua Tahun</option>
                         </select>
                     </div>
-                    <div class="col-6 col-md-2">
+                    <div class="col-6 col-md-3">
                         <label class="form-label small fw-bold text-muted mb-1"><i class="fas fa-map-marker-alt me-1 text-primary"></i> Wilayah Kecamatan</label>
                         <select class="form-select form-select-sm border bg-light" id="filter-kecamatan" onchange="applyFilters()">
                             <option value="ALL">Semua Kecamatan</option>
                         </select>
                     </div>
-                    <div class="col-6 col-md-2">
+                    <div class="col-6 col-md-3">
                         <label class="form-label small fw-bold text-muted mb-1"><i class="fas fa-layer-group me-1 text-success"></i> Skala Usaha</label>
                         <select class="form-select form-select-sm border bg-light" id="filter-skala" onchange="applyFilters()">
                             <option value="ALL">Semua Skala</option>
                         </select>
                     </div>
-                    <div class="col-6 col-md-3 position-relative" id="kbli-search-wrapper">
+                    <div class="col-6 col-md-3">
+                        <label class="form-label small fw-bold text-muted mb-1"><i class="fas fa-building me-1 text-info"></i> Jenis Badan Usaha</label>
+                        <select class="form-select form-select-sm border bg-light" id="filter-badan-usaha" onchange="applyFilters()">
+                            <option value="ALL">Semua Badan Usaha</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row g-2 align-items-end">
+                    <div class="col-12 col-md-7 col-lg-8 position-relative" id="kbli-search-wrapper">
                         <label class="form-label small fw-bold text-muted mb-1 d-flex justify-content-between align-items-center">
                             <span><i class="fas fa-search me-1 text-warning"></i> Cari Kode / Sektor KBLI</span>
                             <span class="badge bg-primary rounded-pill d-none" id="selected-kbli-badge" style="font-size:0.68rem;">0 dipilih</span>
@@ -659,7 +667,7 @@
                             <div id="kbli-checkbox-list"></div>
                         </div>
                     </div>
-                    <div class="col-12 col-md-3 d-flex gap-1 justify-content-md-end mt-2 mt-md-0">
+                    <div class="col-12 col-md-5 col-lg-4 d-flex gap-1 justify-content-md-end mt-1 mt-md-0">
                         <button class="btn btn-sm btn-outline-secondary fw-semibold flex-fill" onclick="resetFilters()" title="Kembalikan Semua Filter">
                             <i class="fas fa-undo me-1"></i> Reset
                         </button>
@@ -746,7 +754,7 @@
                 <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
                     <div>
                         <h5 class="fw-bold mb-0"><i class="fas fa-map-marked-alt text-primary me-2"></i>Peta Sebaran Usaha/KBLI &amp; Rencana Investasi Kabupaten Bangka</h5>
-                        <small class="text-muted">Batas wilayah 8 kecamatan mengacu Peta Administrasi Kabupaten Bangka — gradasi warna otomatis mengikuti filter <b>Tahun</b>, <b>Skala Usaha</b>, dan <b>KBLI</b> aktif</small>
+                        <small class="text-muted">Batas wilayah 8 kecamatan mengacu Peta Administrasi Kabupaten Bangka — gradasi warna otomatis mengikuti filter <b>Tahun</b>, <b>Skala Usaha</b>, <b>Jenis Badan Usaha</b>, dan <b>KBLI</b> aktif</small>
                     </div>
                     <div class="d-flex align-items-center flex-wrap gap-2 no-print">
                         <span class="badge bg-primary bg-opacity-10 text-primary border border-primary" id="dash-map-scope-badge">Semua Tahun • Semua KBLI</span>
@@ -799,10 +807,14 @@
                 </div>
                 <div class="col-lg-4">
                     <div class="card p-4 h-100">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h5 class="fw-bold mb-0"><i class="fas fa-chart-pie text-success me-2"></i>Proporsi Skala Usaha</h5>
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                            <h5 class="fw-bold mb-0"><i class="fas fa-chart-pie text-success me-2"></i><span id="donut-card-title">Proporsi Skala Usaha</span></h5>
+                            <div class="btn-group chart-toggle-group no-print" role="group">
+                                <button type="button" class="btn btn-success active" id="btn-donut-skala" onclick="setDonutMode('skala')">Skala</button>
+                                <button type="button" class="btn btn-outline-success" id="btn-donut-badan" onclick="setDonutMode('badanUsaha')">Badan Usaha</button>
+                            </div>
                         </div>
-                        <small class="text-muted d-block mb-3">Klik bagian donat untuk memfilter skala usaha</small>
+                        <small class="text-muted d-block mb-3" id="donut-card-subtitle">Klik bagian donat untuk memfilter skala usaha</small>
                         <div class="chart-container" style="height: 275px;">
                             <canvas id="chartSkala"></canvas>
                         </div>
@@ -817,7 +829,7 @@
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <div>
                                 <h5 class="fw-bold mb-0"><i class="fas fa-id-card text-warning me-2"></i>Profil Legalitas NIB</h5>
-                                <small class="text-muted">Mengikuti filter wilayah, tahun &amp; skala aktif</small>
+                                <small class="text-muted">Mengikuti filter wilayah, tahun, skala &amp; badan usaha aktif</small>
                             </div>
                             <span class="badge bg-light text-dark border small" id="nib-scope-badge">Kab. Bangka</span>
                         </div>
@@ -1932,9 +1944,9 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script>
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxCYBnHf8e7NAJvr0f6Upe71CoY0d3zCZk86OY6lrfwPLD10xKdzh40srE8EqqQSY_p4A/exec'; // <-- GANTI / PASTE URL NEW DEPLOYMENT APPS SCRIPT v19 DI SINI
-        const LOCAL_STORAGE_KEY = 'SIPENDATA_BANGKA_CACHE_V34';
-        const LEGACY_STORAGE_KEYS = ['SIPENDATA_BANGKA_CACHE_V33', 'SIPENDATA_BANGKA_CACHE_V32', 'SIPENDATA_BANGKA_CACHE_V31', 'SIPENDATA_BANGKA_CACHE_V30', 'SIPENDATA_BANGKA_CACHE_V29', 'SIPENDATA_BANGKA_CACHE_V28', 'SIPENDATA_BANGKA_CACHE_V27', 'SIPENDATA_BANGKA_CACHE_V26', 'SIPENDATA_BANGKA_CACHE_V25', 'SIPENDATA_BANGKA_CACHE_V24', 'SIPENDATA_BANGKA_CACHE_V23', 'SIPENDATA_BANGKA_CACHE_V22', 'SIPENDATA_BANGKA_CACHE_V21', 'SIPENDATA_BANGKA_CACHE_V20', 'SIPENDATA_BANGKA_CACHE_V19', 'SIPENDATA_BANGKA_CACHE_V18', 'SIPENDATA_BANGKA_CACHE_V17', 'SIPENDATA_BANGKA_CACHE_V14', 'SIPENDATA_BANGKA_CACHE_V13', 'MENDATA_BANGKA_CACHE_V12', 'MENDATA_BANGKA_CACHE_V11', 'MENDATA_BANGKA_CACHE_V10', 'MENDATA_BANGKA_CACHE_V9', 'MENDATA_BANGKA_CACHE_V8'];
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzNq0H729ZOnhnM5g28EQUwGMPpaqK_WO7_pVX38JSv0aphUHDrz-Inbhn3mJAs-78Brg/exec'; // <-- GANTI / PASTE URL NEW DEPLOYMENT APPS SCRIPT v20 DI SINI
+        const LOCAL_STORAGE_KEY = 'SIPENDATA_BANGKA_CACHE_V35';
+        const LEGACY_STORAGE_KEYS = ['SIPENDATA_BANGKA_CACHE_V34', 'SIPENDATA_BANGKA_CACHE_V33', 'SIPENDATA_BANGKA_CACHE_V32', 'SIPENDATA_BANGKA_CACHE_V31', 'SIPENDATA_BANGKA_CACHE_V30', 'SIPENDATA_BANGKA_CACHE_V29', 'SIPENDATA_BANGKA_CACHE_V28', 'SIPENDATA_BANGKA_CACHE_V27', 'SIPENDATA_BANGKA_CACHE_V26', 'SIPENDATA_BANGKA_CACHE_V25', 'SIPENDATA_BANGKA_CACHE_V24', 'SIPENDATA_BANGKA_CACHE_V23', 'SIPENDATA_BANGKA_CACHE_V22', 'SIPENDATA_BANGKA_CACHE_V21', 'SIPENDATA_BANGKA_CACHE_V20', 'SIPENDATA_BANGKA_CACHE_V19', 'SIPENDATA_BANGKA_CACHE_V18', 'SIPENDATA_BANGKA_CACHE_V17', 'SIPENDATA_BANGKA_CACHE_V14', 'SIPENDATA_BANGKA_CACHE_V13', 'MENDATA_BANGKA_CACHE_V12', 'MENDATA_BANGKA_CACHE_V11', 'MENDATA_BANGKA_CACHE_V10', 'MENDATA_BANGKA_CACHE_V9', 'MENDATA_BANGKA_CACHE_V8'];
         const DEFAULT_REQUIRED_YEARS = ['2026', '2025', '2024'];
 
         let GLOBAL_DATA = null;
@@ -1944,6 +1956,7 @@
         let SELECTED_KBLI_SET = new Set();
 
         let CURRENT_CHART_METRIC = 'investasi';
+        let CURRENT_DONUT_MODE = 'skala';
         let CURRENT_LKPM_MAP_METRIC = 'inv';
         let DASHBOARD_MAP_KEC_DATA = {};
         let CURRENT_TOP5_METRIC = 'proyek';
@@ -2338,14 +2351,14 @@
                         if (!cachedData.lkpm || !cachedData.lkpm.aggList || cachedData.lkpm.aggList.length === 0) {
                             cachedData.lkpm = DEFAULT_LKPM_DATA;
                         }
-                        GLOBAL_DATA = cachedData;
+                        GLOBAL_DATA = hydrateDashboardPayload(cachedData);
                     }
                 } catch (e) {}
             }
 
             // 2. Jika belum ada cache valid, langsung gunakan Data Bawaan secara instan (0 ms delay)
             if (!GLOBAL_DATA) {
-                GLOBAL_DATA = getDummyData();
+                GLOBAL_DATA = hydrateDashboardPayload(getDummyData());
             }
 
             CURRENT_FILTERED_DATA = GLOBAL_DATA;
@@ -2393,6 +2406,82 @@
             logVisitorAccess(initialPublicMenu, 'page');
         });
 
+        function serializeDashboardForCache(data) {
+            try {
+                if (data && Array.isArray(data.compactRaw) && data.compactDict) {
+                    const slim = { ...data };
+                    delete slim.rawList;
+                    delete slim.persainganMap;
+                    return JSON.stringify(slim);
+                }
+                return JSON.stringify(data);
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function hydrateDashboardPayload(data) {
+            if (!data || typeof data !== 'object') return data;
+            // Dekompresi cepat compactDict + compactRaw -> rawList & persainganMap (~5 ms di HP/Laptop)
+            if (Array.isArray(data.compactRaw) && data.compactDict && (!Array.isArray(data.rawList) || data.rawList.length === 0)) {
+                const dk = data.compactDict.k || [];
+                const dkb = data.compactDict.kb || [];
+                const ds = data.compactDict.s || [];
+                const dt = data.compactDict.t || [];
+                const db = data.compactDict.b || [];
+                const inflated = new Array(data.compactRaw.length);
+                const pMap = {};
+                for (let i = 0; i < data.compactRaw.length; i++) {
+                    const c = data.compactRaw[i];
+                    const kec = dk[c[0]] || '';
+                    const sek = dkb[c[1]] || '';
+                    const proyek = Number(c[2]) || 1;
+                    const investasi = Number(c[3]) || 0;
+                    const tki = Number(c[4]) || 0;
+                    const skala = ds[c[5]] || 'ALL';
+                    const tahun = dt[c[6]] || 'ALL';
+                    const badanUsaha = db[c[7]] || 'ALL';
+                    const unit = Number(c[8]) || 0;
+                    inflated[i] = { kecamatan: kec, sektor: sek, proyek, investasi, tki, skala, tahun, badanUsaha, unit };
+                    if (kec && sek) {
+                        const ck = kec + '|' + sek;
+                        pMap[ck] = (pMap[ck] || 0) + proyek;
+                    }
+                }
+                data.rawList = inflated;
+                data.persainganMap = pMap;
+            } else if (!data.persainganMap && Array.isArray(data.rawList)) {
+                const pMap = {};
+                data.rawList.forEach(r => {
+                    if (r.kecamatan && r.sektor) {
+                        const ck = r.kecamatan + '|' + r.sektor;
+                        pMap[ck] = (pMap[ck] || 0) + (Number(r.proyek) || 1);
+                    }
+                });
+                data.persainganMap = pMap;
+            }
+            if (!data.badanUsaha) data.badanUsaha = {};
+            if (!data.badanUsahaDetail) data.badanUsahaDetail = {};
+            if (!data.kecamatanBadanUsaha) data.kecamatanBadanUsaha = {};
+            if (Object.keys(data.badanUsaha).length === 0 && Array.isArray(data.rawList)) {
+                const tmpBu = {};
+                data.rawList.forEach(r => {
+                    if (r.badanUsaha && r.badanUsaha !== 'ALL') {
+                        if (!tmpBu[r.badanUsaha]) tmpBu[r.badanUsaha] = { proyek: 0, investasi: 0, tki: 0, unit: 0 };
+                        tmpBu[r.badanUsaha].proyek += Number(r.proyek) || 1;
+                        tmpBu[r.badanUsaha].investasi += Number(r.investasi) || 0;
+                        tmpBu[r.badanUsaha].tki += Number(r.tki) || 0;
+                        tmpBu[r.badanUsaha].unit += Number(r.unit) || 0;
+                    }
+                });
+                Object.keys(tmpBu).sort((a, b) => tmpBu[b].proyek - tmpBu[a].proyek).forEach(k => {
+                    data.badanUsaha[k] = tmpBu[k].proyek;
+                    data.badanUsahaDetail[k] = tmpBu[k];
+                });
+            }
+            return data;
+        }
+
         function refreshFromServer() {
             const syncIcon = document.getElementById('sync-icon');
             if (syncIcon) syncIcon.classList.add('fa-spin');
@@ -2421,8 +2510,8 @@
                         if (!data.lkpm || !data.lkpm.aggList || data.lkpm.aggList.length === 0) {
                             data.lkpm = (GLOBAL_DATA && GLOBAL_DATA.lkpm) ? GLOBAL_DATA.lkpm : DEFAULT_LKPM_DATA;
                         }
-                        GLOBAL_DATA = data;
-                        safeStorageSet(LOCAL_STORAGE_KEY, JSON.stringify(data));
+                        safeStorageSet(LOCAL_STORAGE_KEY, serializeDashboardForCache(data));
+                        GLOBAL_DATA = hydrateDashboardPayload(data);
                         populateFilterDropdowns(data);
                         populateLkpmDropdowns();
                         applyFilters();
@@ -2766,10 +2855,12 @@
             const tahunSelect = document.getElementById('filter-tahun');
             const kecSelect = document.getElementById('filter-kecamatan');
             const skalaSelect = document.getElementById('filter-skala');
+            const badanSelect = document.getElementById('filter-badan-usaha');
 
             const prevTahun = tahunSelect ? (tahunSelect.value || 'ALL') : 'ALL';
             const prevKec = kecSelect ? (kecSelect.value || 'ALL') : 'ALL';
             const prevSkala = skalaSelect ? (skalaSelect.value || 'ALL') : 'ALL';
+            const prevBadan = badanSelect ? (badanSelect.value || 'ALL') : 'ALL';
 
             if (tahunSelect) {
                 tahunSelect.innerHTML = '<option value="ALL">Semua Tahun</option>';
@@ -2784,6 +2875,7 @@
 
             if (kecSelect) kecSelect.innerHTML = '<option value="ALL">Semua Kecamatan</option>';
             if (skalaSelect) skalaSelect.innerHTML = '<option value="ALL">Semua Skala</option>';
+            if (badanSelect) badanSelect.innerHTML = '<option value="ALL">Semua Badan Usaha</option>';
 
             const kecKeys = Object.keys(data.kecamatan || {})
                 .filter(k => k && k !== "undefined" && k !== "Lainnya")
@@ -2798,6 +2890,21 @@
                     if (sk && sk !== "undefined" && sk !== "Lainnya") {
                         skalaSelect.innerHTML += `<option value="${sk}">${sk}</option>`;
                     }
+                }
+            }
+
+            const buKeys = Object.keys(data.badanUsaha || {})
+                .filter(b => b && b !== 'undefined' && b !== 'ALL')
+                .sort((a, b) => (Number(data.badanUsaha[b]) || 0) - (Number(data.badanUsaha[a]) || 0));
+
+            if (badanSelect) {
+                buKeys.forEach((bu) => {
+                    const cnt = Number(data.badanUsaha[bu]) || 0;
+                    const lbl = cnt > 0 ? `${bu} (${formatNumber(cnt)})` : bu;
+                    badanSelect.innerHTML += `<option value="${escapeHtml(bu)}">${escapeHtml(lbl)}</option>`;
+                });
+                if (prevBadan === 'ALL' || buKeys.includes(prevBadan)) {
+                    badanSelect.value = prevBadan;
                 }
             }
 
@@ -2866,34 +2973,45 @@
             }
         }
 
-        function computeUnfilteredTopSektorMap(selectedTahun, selectedKec, selectedSkalaRatio, yearRatio) {
+        function computeUnfilteredTopSektorMap(selectedTahun, selectedKec, selectedSkala, selectedBadanUsaha, selectedSkalaRatio, yearRatio, badanUsahaRatio) {
             let resultSektor = {};
             if (!GLOBAL_DATA) return resultSektor;
 
-            if (selectedKec !== 'ALL' && GLOBAL_DATA.rawList && GLOBAL_DATA.rawList.length > 0) {
-                const kecTkiRatio = (GLOBAL_DATA.kecamatan && GLOBAL_DATA.kecamatan[selectedKec] && GLOBAL_DATA.kecamatan[selectedKec].proyek > 0)
-                    ? (GLOBAL_DATA.kecamatan[selectedKec].tki / GLOBAL_DATA.kecamatan[selectedKec].proyek)
+            const hasRowBadan = Array.isArray(GLOBAL_DATA.rawList) && GLOBAL_DATA.rawList.some(r => r.badanUsaha && r.badanUsaha !== 'ALL');
+            const needRawScan = (selectedKec !== 'ALL' || selectedSkala !== 'ALL' || (selectedBadanUsaha !== 'ALL' && hasRowBadan) || selectedTahun !== 'ALL');
+
+            if (needRawScan && GLOBAL_DATA.rawList && GLOBAL_DATA.rawList.length > 0) {
+                const globalTkiRatioFallback = (GLOBAL_DATA.kpi && GLOBAL_DATA.kpi.totalProyek > 0)
+                    ? (GLOBAL_DATA.kpi.totalTKI / GLOBAL_DATA.kpi.totalProyek)
                     : 1.6;
                 GLOBAL_DATA.rawList.forEach(r => {
-                    const matchKec = (r.kecamatan === selectedKec);
+                    const matchKec = (selectedKec === 'ALL' || r.kecamatan === selectedKec);
                     const matchTahun = (selectedTahun === 'ALL' || !r.tahun || r.tahun === 'ALL' || String(r.tahun) === String(selectedTahun));
-                    if (matchKec && matchTahun && r.sektor) {
+                    const matchSkala = (selectedSkala === 'ALL' || !r.skala || r.skala === 'ALL' || r.skala === selectedSkala);
+                    const matchBadan = (selectedBadanUsaha === 'ALL' || !hasRowBadan || !r.badanUsaha || r.badanUsaha === 'ALL' || r.badanUsaha === selectedBadanUsaha);
+                    if (matchKec && matchTahun && matchSkala && matchBadan && r.sektor) {
                         if (!resultSektor[r.sektor]) resultSektor[r.sektor] = { proyek: 0, investasi: 0, tki: 0 };
                         const rowYearFactor = (!r.tahun || r.tahun === 'ALL') ? yearRatio : 1;
-                        const pCount = Number(r.proyek) || (GLOBAL_DATA.persainganMap[selectedKec + "|" + r.sektor] || 1);
-                        const scaledP = Math.max(1, Math.round(pCount * selectedSkalaRatio * rowYearFactor));
-                        const rawTki = Number(r.tki) > 0 ? Number(r.tki) : Math.round(pCount * kecTkiRatio);
+                        const rowSkalaFactor = (!r.skala || r.skala === 'ALL') ? selectedSkalaRatio : 1;
+                        const rowBadanFactor = (selectedBadanUsaha !== 'ALL' && (!hasRowBadan || !r.badanUsaha || r.badanUsaha === 'ALL')) ? badanUsahaRatio : 1;
+                        const factor = rowYearFactor * rowSkalaFactor * rowBadanFactor;
+                        const pCount = Number(r.proyek) || 1;
+                        const scaledP = factor === 1 ? pCount : Math.max(1, Math.round(pCount * factor));
+                        const rawTki = Number(r.tki) > 0 ? Number(r.tki) : Math.round(pCount * globalTkiRatioFallback);
                         resultSektor[r.sektor].proyek += scaledP;
-                        resultSektor[r.sektor].investasi += Math.round((Number(r.investasi) || 0) * selectedSkalaRatio * rowYearFactor);
-                        resultSektor[r.sektor].tki += Math.max(1, Math.round(rawTki * selectedSkalaRatio * rowYearFactor));
+                        resultSektor[r.sektor].investasi += Math.round((Number(r.investasi) || 0) * factor);
+                        resultSektor[r.sektor].tki += (factor === 1 ? rawTki : Math.max(1, Math.round(rawTki * factor)));
                     }
                 });
-                if (Object.keys(resultSektor).length > 0) return resultSektor;
+                if (Object.keys(resultSektor).length > 0 || (selectedBadanUsaha !== 'ALL' && hasRowBadan)) {
+                    return resultSektor;
+                }
             }
 
             const globalTkiRatio = (GLOBAL_DATA.kpi && GLOBAL_DATA.kpi.totalProyek > 0)
                 ? (GLOBAL_DATA.kpi.totalTKI / GLOBAL_DATA.kpi.totalProyek)
                 : 1.6;
+            const totalFactor = selectedSkalaRatio * yearRatio * (selectedBadanUsaha !== 'ALL' ? badanUsahaRatio : 1);
 
             for (let sek in GLOBAL_DATA.sektor) {
                 const origProyek = Number(GLOBAL_DATA.sektor[sek].proyek) || 0;
@@ -2902,9 +3020,9 @@
                     ? Number(GLOBAL_DATA.sektor[sek].tki)
                     : Math.round(origProyek * globalTkiRatio);
                 resultSektor[sek] = {
-                    proyek: origProyek > 0 ? Math.max(1, Math.round(origProyek * selectedSkalaRatio * yearRatio)) : 0,
-                    investasi: Math.round(origInv * selectedSkalaRatio * yearRatio),
-                    tki: origTki > 0 ? Math.max(1, Math.round(origTki * selectedSkalaRatio * yearRatio)) : 0
+                    proyek: origProyek > 0 ? Math.max(1, Math.round(origProyek * totalFactor)) : 0,
+                    investasi: Math.round(origInv * totalFactor),
+                    tki: origTki > 0 ? Math.max(1, Math.round(origTki * totalFactor)) : 0
                 };
             }
             return resultSektor;
@@ -2945,13 +3063,15 @@
             const selectedTahun = document.getElementById('filter-tahun') ? document.getElementById('filter-tahun').value : 'ALL';
             const selectedKec = document.getElementById('filter-kecamatan').value;
             const selectedSkala = document.getElementById('filter-skala').value;
+            const selectedBadanUsaha = document.getElementById('filter-badan-usaha') ? document.getElementById('filter-badan-usaha').value : 'ALL';
             const keyword = document.getElementById('filter-keyword').value.toLowerCase().trim();
             const checkedKblis = Array.from(SELECTED_KBLI_SET);
 
-            updateFilterBadges(selectedTahun, selectedKec, selectedSkala, keyword, checkedKblis);
+            updateFilterBadges(selectedTahun, selectedKec, selectedSkala, selectedBadanUsaha, keyword, checkedKblis);
 
             let baseKecamatanMap = GLOBAL_DATA.kecamatan || {};
             const rawGlobalSkala = GLOBAL_DATA.skala || {};
+            const rawGlobalBadan = GLOBAL_DATA.badanUsaha || {};
             let yearRatio = 1;
 
             if (selectedTahun !== 'ALL') {
@@ -2977,7 +3097,6 @@
                 }
             }
 
-            // Hitung total proyek, investasi, dan TKI dari baseKecamatanMap (cakupan Kabupaten pada tahun terpilih)
             let sumBaseKecProyek = 0, sumBaseKecInv = 0, sumBaseKecTki = 0;
             for (let k in baseKecamatanMap) {
                 if (k && k !== 'undefined' && k !== 'Lainnya') {
@@ -2987,7 +3106,6 @@
                 }
             }
 
-            // Sinkronkan baseSkalaMap terhadap tahun terpilih
             let baseSkalaMap = {};
             if (selectedTahun === 'ALL') {
                 for (let sk in rawGlobalSkala) {
@@ -3002,9 +3120,17 @@
                 ? (baseSkalaMap[selectedSkala] / totalSkalaCount)
                 : 1;
 
-            UNFILTERED_TOP_SEKTOR_MAP = computeUnfilteredTopSektorMap(selectedTahun, selectedKec, selectedSkalaRatio, yearRatio);
+            const totalBadanCount = Object.values(rawGlobalBadan).reduce((a, b) => a + (Number(b) || 0), 0) || 1;
+            const badanUsahaRatio = (selectedBadanUsaha !== 'ALL' && rawGlobalBadan[selectedBadanUsaha] !== undefined)
+                ? ((Number(rawGlobalBadan[selectedBadanUsaha]) || 0) / totalBadanCount)
+                : 1;
+
+            UNFILTERED_TOP_SEKTOR_MAP = computeUnfilteredTopSektorMap(selectedTahun, selectedKec, selectedSkala, selectedBadanUsaha, selectedSkalaRatio, yearRatio, badanUsahaRatio);
 
             const hasKbliFilter = (checkedKblis.length > 0 || keyword !== '');
+            const hasRowBadan = Array.isArray(GLOBAL_DATA.rawList) && GLOBAL_DATA.rawList.some(r => r.badanUsaha && r.badanUsaha !== 'ALL');
+            const useRawFilter = (hasKbliFilter || (selectedBadanUsaha !== 'ALL' && hasRowBadan)) && Array.isArray(GLOBAL_DATA.rawList) && GLOBAL_DATA.rawList.length > 0;
+
             const checkedGroupKeySet = new Set();
             checkedKblis.forEach(k => {
                 const p = extractKbliCodeAndCleanTitle(k);
@@ -3020,11 +3146,34 @@
                 return checkedGroupKeySet.has(gk);
             };
 
-            // Hitung alokasi Kabupaten per Kecamatan untuk Skala terpilih secara presisi (0 selisih pembulatan)
-            let countyKecMapForScope = {};
             const validKecKeys = Object.keys(baseKecamatanMap).filter(k => k && k !== 'undefined' && k !== 'Lainnya');
+            let countyKecMapForScope = {};
 
-            if (selectedSkala === 'ALL') {
+            if (selectedBadanUsaha !== 'ALL' && !hasRowBadan) {
+                if (selectedTahun === 'ALL' && selectedSkala === 'ALL' && GLOBAL_DATA.kecamatanBadanUsaha && GLOBAL_DATA.kecamatanBadanUsaha[selectedBadanUsaha]) {
+                    const exB = GLOBAL_DATA.kecamatanBadanUsaha[selectedBadanUsaha];
+                    validKecKeys.forEach(k => {
+                        const obj = exB[k] || { proyek: 0, investasi: 0, tki: 0 };
+                        countyKecMapForScope[k] = { proyek: Number(obj.proyek) || 0, investasi: Number(obj.investasi) || 0, tki: Number(obj.tki) || 0 };
+                    });
+                } else {
+                    const targetP = Math.round(sumBaseKecProyek * selectedSkalaRatio * badanUsahaRatio);
+                    const targetI = Math.round(sumBaseKecInv * selectedSkalaRatio * badanUsahaRatio);
+                    const targetT = Math.round(sumBaseKecTki * selectedSkalaRatio * badanUsahaRatio);
+                    const wP = {}, wI = {}, wT = {};
+                    validKecKeys.forEach(k => {
+                        wP[k] = Number(baseKecamatanMap[k].proyek) || 0;
+                        wI[k] = Number(baseKecamatanMap[k].investasi) || 0;
+                        wT[k] = Number(baseKecamatanMap[k].tki) || 0;
+                    });
+                    const dP = distributeIntegerExact(wP, targetP);
+                    const dI = distributeIntegerExact(wI, targetI);
+                    const dT = distributeIntegerExact(wT, targetT);
+                    validKecKeys.forEach(k => {
+                        countyKecMapForScope[k] = { proyek: dP[k] || 0, investasi: dI[k] || 0, tki: dT[k] || 0 };
+                    });
+                }
+            } else if (selectedSkala === 'ALL') {
                 validKecKeys.forEach(k => {
                     countyKecMapForScope[k] = {
                         proyek: Number(baseKecamatanMap[k].proyek) || 0,
@@ -3033,7 +3182,6 @@
                     };
                 });
             } else if (selectedTahun === 'ALL' && GLOBAL_DATA.kecamatanSkala && GLOBAL_DATA.kecamatanSkala[selectedSkala] && Object.keys(GLOBAL_DATA.kecamatanSkala[selectedSkala]).length > 0) {
-                // Jika server sudah menyediakan rincian eksak Kecamatan x Skala dari Data_Proyek
                 const exactMap = GLOBAL_DATA.kecamatanSkala[selectedSkala];
                 validKecKeys.forEach(k => {
                     const ex = exactMap[k] || { proyek: 0, investasi: 0, tki: 0 };
@@ -3044,7 +3192,6 @@
                     };
                 });
             } else {
-                // Gunakan Largest Remainder Method agar jumlah proyek 8 kecamatan = tepat 100% sama dengan angka di Grafik Donat Skala Usaha!
                 const targetSkalaProyek = Number(baseSkalaMap[selectedSkala]) || 0;
                 let targetSkalaInv = Math.round(sumBaseKecInv * selectedSkalaRatio);
                 let targetSkalaTki = Math.round(sumBaseKecTki * selectedSkalaRatio);
@@ -3081,22 +3228,34 @@
             let mapKecamatanAll = {};
             validKecKeys.forEach(k => { mapKecamatanAll[k] = { proyek: 0, investasi: 0, tki: 0 }; });
 
-            if (hasKbliFilter && GLOBAL_DATA.rawList && GLOBAL_DATA.rawList.length > 0) {
+            let filteredKecamatan = {};
+            let filteredSkala = {};
+            let filteredBadanUsaha = {};
+            let totalProyek = 0;
+            let totalInvestasi = 0;
+            let totalTKI = 0;
+            let sumRowUnits = 0;
+
+            if (useRawFilter) {
+                const matchingScopeRows = [];
+
                 GLOBAL_DATA.rawList.forEach(item => {
                     const matchTahun = (selectedTahun === 'ALL' || !item.tahun || item.tahun === 'ALL' || String(item.tahun) === String(selectedTahun));
                     const matchSkala = (selectedSkala === 'ALL' || item.skala === 'ALL' || item.skala === selectedSkala);
+                    const matchBadan = (selectedBadanUsaha === 'ALL' || !hasRowBadan || !item.badanUsaha || item.badanUsaha === 'ALL' || item.badanUsaha === selectedBadanUsaha);
                     const matchChecked = isSectorMatchingChecked(item.sektor);
                     const formattedSektor = formatKbliWithCode(item.sektor || '').toLowerCase();
                     const matchText = (checkedKblis.length === 0 && keyword !== '')
-                        ? (formattedSektor.includes(keyword) || (item.sektor || '').toLowerCase().includes(keyword) || (item.kecamatan || '').toLowerCase().includes(keyword) || (item.skala || '').toLowerCase().includes(keyword))
+                        ? (formattedSektor.includes(keyword) || (item.sektor || '').toLowerCase().includes(keyword) || (item.kecamatan || '').toLowerCase().includes(keyword) || (item.skala || '').toLowerCase().includes(keyword) || (item.badanUsaha || '').toLowerCase().includes(keyword))
                         : true;
 
-                    if (matchTahun && matchSkala && matchChecked && matchText) {
+                    if (matchTahun && matchSkala && matchBadan && matchChecked && matchText) {
                         const rowYearFactor = (!item.tahun || item.tahun === 'ALL') ? yearRatio : 1;
                         const rowSkalaFactor = (item.skala === 'ALL') ? selectedSkalaRatio : 1;
-                        const factor = rowYearFactor * rowSkalaFactor;
+                        const rowBadanFactor = (selectedBadanUsaha !== 'ALL' && (!hasRowBadan || !item.badanUsaha || item.badanUsaha === 'ALL')) ? badanUsahaRatio : 1;
+                        const factor = rowYearFactor * rowSkalaFactor * rowBadanFactor;
 
-                        const projCount = Math.max(1, Math.round((Number(item.proyek) || 1) * factor));
+                        const projCount = factor === 1 ? (Number(item.proyek) || 1) : Math.max(1, Math.round((Number(item.proyek) || 1) * factor));
                         const invVal = Math.round((Number(item.investasi) || 0) * factor);
                         const kecRatio = (GLOBAL_DATA.kecamatan[item.kecamatan] && GLOBAL_DATA.kecamatan[item.kecamatan].proyek > 0)
                             ? (GLOBAL_DATA.kecamatan[item.kecamatan].tki / GLOBAL_DATA.kecamatan[item.kecamatan].proyek)
@@ -3112,67 +3271,29 @@
                             mapKecamatanAll[item.kecamatan].investasi += invVal;
                             mapKecamatanAll[item.kecamatan].tki += tkiVal;
                         }
+
+                        if (selectedKec === 'ALL' || item.kecamatan === selectedKec) {
+                            matchingScopeRows.push({ item, projCount, invVal, tkiVal });
+                            totalProyek += projCount;
+                            totalInvestasi += invVal;
+                            totalTKI += tkiVal;
+                            sumRowUnits += (Number(item.unit) || 0);
+
+                            if (!filteredKecamatan[item.kecamatan]) {
+                                filteredKecamatan[item.kecamatan] = { proyek: 0, investasi: 0, tki: 0 };
+                            }
+                            filteredKecamatan[item.kecamatan].proyek += projCount;
+                            filteredKecamatan[item.kecamatan].investasi += invVal;
+                            filteredKecamatan[item.kecamatan].tki += tkiVal;
+
+                            if (item.badanUsaha && item.badanUsaha !== 'ALL') {
+                                filteredBadanUsaha[item.badanUsaha] = (filteredBadanUsaha[item.badanUsaha] || 0) + projCount;
+                            }
+                        }
                     }
                 });
-            } else {
-                for (let kec in countyKecMapForScope) {
-                    const orig = countyKecMapForScope[kec];
-                    countyBaselineProyek += orig.proyek || 0;
-                    countyBaselineInv += orig.investasi || 0;
-                    countyBaselineTKI += orig.tki || 0;
-                    mapKecamatanAll[kec] = {
-                        proyek: orig.proyek || 0,
-                        investasi: orig.investasi || 0,
-                        tki: orig.tki || 0
-                    };
-                }
-            }
 
-            let filteredKecamatan = {};
-            let filteredSkala = {};
-            let totalProyek = 0;
-            let totalInvestasi = 0;
-            let totalTKI = 0;
-
-            if (hasKbliFilter && GLOBAL_DATA.rawList && GLOBAL_DATA.rawList.length > 0) {
-                const matchingRows = GLOBAL_DATA.rawList.filter(item => {
-                    const matchTahun = (selectedTahun === 'ALL' || !item.tahun || item.tahun === 'ALL' || String(item.tahun) === String(selectedTahun));
-                    const matchKec = (selectedKec === 'ALL' || item.kecamatan === selectedKec);
-                    const matchSkala = (selectedSkala === 'ALL' || item.skala === 'ALL' || item.skala === selectedSkala);
-                    const matchChecked = isSectorMatchingChecked(item.sektor);
-                    const formattedSektor = formatKbliWithCode(item.sektor || '').toLowerCase();
-                    const matchText = (checkedKblis.length === 0 && keyword !== '')
-                        ? (formattedSektor.includes(keyword) || (item.sektor || '').toLowerCase().includes(keyword) || (item.kecamatan || '').toLowerCase().includes(keyword) || (item.skala || '').toLowerCase().includes(keyword))
-                        : true;
-                    return matchTahun && matchKec && matchSkala && matchChecked && matchText;
-                });
-
-                matchingRows.forEach(item => {
-                    const rowYearFactor = (!item.tahun || item.tahun === 'ALL') ? yearRatio : 1;
-                    const rowSkalaFactor = (item.skala === 'ALL') ? selectedSkalaRatio : 1;
-                    const factor = rowYearFactor * rowSkalaFactor;
-
-                    const projCount = Math.max(1, Math.round((Number(item.proyek) || 1) * factor));
-                    const invVal = Math.round((Number(item.investasi) || 0) * factor);
-                    const kecRatio = (GLOBAL_DATA.kecamatan[item.kecamatan] && GLOBAL_DATA.kecamatan[item.kecamatan].proyek > 0)
-                        ? (GLOBAL_DATA.kecamatan[item.kecamatan].tki / GLOBAL_DATA.kecamatan[item.kecamatan].proyek)
-                        : 1.6;
-                    const tkiVal = item.tki > 0 ? Math.round(item.tki * factor) : Math.round(projCount * kecRatio);
-
-                    totalProyek += projCount;
-                    totalInvestasi += invVal;
-                    totalTKI += tkiVal;
-
-                    if (!filteredKecamatan[item.kecamatan]) {
-                        filteredKecamatan[item.kecamatan] = { proyek: 0, investasi: 0, tki: 0 };
-                    }
-                    filteredKecamatan[item.kecamatan].proyek += projCount;
-                    filteredKecamatan[item.kecamatan].investasi += invVal;
-                    filteredKecamatan[item.kecamatan].tki += tkiVal;
-                });
-
-                // Fallback cerdas jika KBLI ada di Summary_KBLI (UNFILTERED_TOP_SEKTOR_MAP) namun belum tercatat di rawList
-                if (totalProyek === 0 && UNFILTERED_TOP_SEKTOR_MAP) {
+                if (totalProyek === 0 && hasKbliFilter && selectedBadanUsaha === 'ALL' && UNFILTERED_TOP_SEKTOR_MAP) {
                     let fbProyek = 0, fbInv = 0, fbTki = 0;
                     Object.keys(UNFILTERED_TOP_SEKTOR_MAP).forEach(sekKey => {
                         const matchChecked = isSectorMatchingChecked(sekKey);
@@ -3221,61 +3342,36 @@
                 }
 
                 if (selectedSkala === 'ALL') {
-                    // 1. Cek apakah di matchingRows sudah ada data skala asli per baris KBLI
                     const explicitSkalaMap = {};
                     let explicitSum = 0;
-                    matchingRows.forEach(r => {
-                        if (r.skala && r.skala !== 'ALL' && r.skala !== 'undefined') {
-                            const p = Math.max(1, Math.round(Number(r.proyek) || 1));
-                            explicitSkalaMap[r.skala] = (explicitSkalaMap[r.skala] || 0) + p;
-                            explicitSum += p;
+                    matchingScopeRows.forEach(({ item, projCount }) => {
+                        if (item.skala && item.skala !== 'ALL' && item.skala !== 'undefined') {
+                            explicitSkalaMap[item.skala] = (explicitSkalaMap[item.skala] || 0) + projCount;
+                            explicitSum += projCount;
                         }
                     });
 
                     if (explicitSum > 0) {
                         filteredSkala = distributeIntegerExact(explicitSkalaMap, totalProyek);
-                    } else {
-                        // 2. Klasifikasi cerdas berbasis Rata-Rata Nilai Rencana Investasi per Proyek (Sesuai PP No. 7 Tahun 2021)
-                        // serta karakteristik industri pengolahan berat (CPO / Smelter / Tambang / Perkebunan Besar)
-                        const avgInvPerProject = totalProyek > 0 ? (totalInvestasi / totalProyek) : 0;
+                    } else if (totalProyek > 0) {
+                        const avgInvPerProject = totalInvestasi / totalProyek;
                         const kbliSearchText = (checkedKblis.join(' ') + ' ' + keyword).toLowerCase();
-                        const isHeavyIndustrialKbli = /minyak mentah|crude palm oil|cpo|10431|10432|smelter|pemurnian|peleburan|timah|07291|24202|rumah sakit|hotel bintang|55110|perkebunan buah kelapa sawit|01262/.test(kbliSearchText);
+                        const isHeavyIndustrialKbli = /minyak mentah|crude palm oil| cpo |10431|10432|smelter|pemurnian|peleburan|timah|07291|24202|rumah sakit|hotel bintang|55110|perkebunan buah kelapa sawit|01262/.test(kbliSearchText);
 
                         let smartSkalaWeights = null;
                         if (avgInvPerProject > 10000000000 || (isHeavyIndustrialKbli && avgInvPerProject > 2000000000)) {
-                            // Rata-rata > Rp 10 Miliar/proyek (contoh: Pabrik CPO rata-rata Rp 107,7 Miliar/proyek) -> Dominasi Usaha Besar!
-                            smartSkalaWeights = {
-                                'Usaha Besar': 85,
-                                'Usaha Menengah': 10,
-                                'Usaha Kecil': 5,
-                                'Usaha Mikro': 0
-                            };
+                            smartSkalaWeights = { 'Usaha Besar': 85, 'Usaha Menengah': 10, 'Usaha Kecil': 5, 'Usaha Mikro': 0 };
                         } else if (avgInvPerProject > 5000000000) {
-                            // Rata-rata Rp 5 Miliar s.d. Rp 10 Miliar/proyek -> Dominasi Usaha Menengah & Besar
-                            smartSkalaWeights = {
-                                'Usaha Besar': 35,
-                                'Usaha Menengah': 50,
-                                'Usaha Kecil': 15,
-                                'Usaha Mikro': 0
-                            };
+                            smartSkalaWeights = { 'Usaha Besar': 35, 'Usaha Menengah': 50, 'Usaha Kecil': 15, 'Usaha Mikro': 0 };
                         } else if (avgInvPerProject > 1000000000) {
-                            // Rata-rata Rp 1 Miliar s.d. Rp 5 Miliar/proyek -> Dominasi Usaha Kecil & Menengah
-                            smartSkalaWeights = {
-                                'Usaha Besar': 10,
-                                'Usaha Menengah': 25,
-                                'Usaha Kecil': 55,
-                                'Usaha Mikro': 10
-                            };
+                            smartSkalaWeights = { 'Usaha Besar': 10, 'Usaha Menengah': 25, 'Usaha Kecil': 55, 'Usaha Mikro': 10 };
                         }
 
                         if (smartSkalaWeights) {
                             const distSmart = distributeIntegerExact(smartSkalaWeights, totalProyek);
                             filteredSkala = {};
-                            // Pertahankan urutan kunci skala sesuai baseSkalaMap namun hapus yang bernilai 0 agar grafik donat bersih
                             Object.keys(smartSkalaWeights).forEach(skKey => {
-                                if (distSmart[skKey] > 0) {
-                                    filteredSkala[skKey] = distSmart[skKey];
-                                }
+                                if (distSmart[skKey] > 0) filteredSkala[skKey] = distSmart[skKey];
                             });
                         } else {
                             filteredSkala = distributeIntegerExact(baseSkalaMap, totalProyek);
@@ -3284,35 +3380,95 @@
                 } else {
                     filteredSkala[selectedSkala] = totalProyek;
                 }
+
+                if (Object.keys(filteredBadanUsaha).length === 0 && totalProyek > 0) {
+                    if (selectedBadanUsaha !== 'ALL') {
+                        filteredBadanUsaha[selectedBadanUsaha] = totalProyek;
+                    } else if (Object.keys(rawGlobalBadan).length > 0) {
+                        filteredBadanUsaha = distributeIntegerExact(rawGlobalBadan, totalProyek);
+                    }
+                }
             } else {
                 for (let kec in countyKecMapForScope) {
+                    const orig = countyKecMapForScope[kec];
+                    countyBaselineProyek += orig.proyek || 0;
+                    countyBaselineInv += orig.investasi || 0;
+                    countyBaselineTKI += orig.tki || 0;
+                    mapKecamatanAll[kec] = { proyek: orig.proyek || 0, investasi: orig.investasi || 0, tki: orig.tki || 0 };
+
                     if (selectedKec === 'ALL' || selectedKec === kec) {
-                        const itemK = countyKecMapForScope[kec];
-                        filteredKecamatan[kec] = {
-                            proyek: itemK.proyek,
-                            investasi: itemK.investasi,
-                            tki: itemK.tki
-                        };
-                        totalProyek += itemK.proyek;
-                        totalInvestasi += itemK.investasi;
-                        totalTKI += itemK.tki;
+                        filteredKecamatan[kec] = { proyek: orig.proyek, investasi: orig.investasi, tki: orig.tki };
+                        totalProyek += orig.proyek;
+                        totalInvestasi += orig.investasi;
+                        totalTKI += orig.tki;
                     }
                 }
 
-                // Pastikan Grafik Donat Proporsi Skala Usaha 100% sinkron dengan Total Proyek yang tampil di KPI & Tabel!
                 if (selectedSkala !== 'ALL') {
                     filteredSkala[selectedSkala] = totalProyek;
                 } else if (selectedKec === 'ALL') {
-                    // Jika tidak ada filter kecamatan dan tidak ada filter skala, pastikan total donat = totalProyek
                     const sumSk = Object.values(baseSkalaMap).reduce((a, b) => a + b, 0);
-                    if (sumSk === totalProyek) {
-                        filteredSkala = { ...baseSkalaMap };
-                    } else {
-                        filteredSkala = distributeIntegerExact(baseSkalaMap, totalProyek);
-                    }
+                    filteredSkala = (sumSk === totalProyek) ? { ...baseSkalaMap } : distributeIntegerExact(baseSkalaMap, totalProyek);
                 } else {
-                    // Jika memfilter 1 kecamatan dengan Semua Skala
                     filteredSkala = distributeIntegerExact(baseSkalaMap, totalProyek);
+                }
+
+                if (selectedBadanUsaha !== 'ALL') {
+                    filteredBadanUsaha[selectedBadanUsaha] = totalProyek;
+                } else if (selectedTahun === 'ALL' && selectedKec === 'ALL' && selectedSkala === 'ALL' && Object.keys(rawGlobalBadan).length > 0) {
+                    filteredBadanUsaha = { ...rawGlobalBadan };
+                } else if (hasRowBadan && Array.isArray(GLOBAL_DATA.rawList) && GLOBAL_DATA.rawList.length > 0) {
+                    const tmpBu = {};
+                    let tmpSum = 0;
+                    GLOBAL_DATA.rawList.forEach(item => {
+                        const matchTahun = (selectedTahun === 'ALL' || !item.tahun || item.tahun === 'ALL' || String(item.tahun) === String(selectedTahun));
+                        const matchKec = (selectedKec === 'ALL' || item.kecamatan === selectedKec);
+                        const matchSkala = (selectedSkala === 'ALL' || item.skala === 'ALL' || item.skala === selectedSkala);
+                        if (matchTahun && matchKec && matchSkala && item.badanUsaha && item.badanUsaha !== 'ALL') {
+                            const p = Number(item.proyek) || 1;
+                            tmpBu[item.badanUsaha] = (tmpBu[item.badanUsaha] || 0) + p;
+                            tmpSum += p;
+                        }
+                    });
+                    if (tmpSum > 0) {
+                        filteredBadanUsaha = (tmpSum === totalProyek) ? tmpBu : distributeIntegerExact(tmpBu, totalProyek);
+                    } else if (Object.keys(rawGlobalBadan).length > 0) {
+                        filteredBadanUsaha = distributeIntegerExact(rawGlobalBadan, totalProyek);
+                    }
+                } else if (Object.keys(rawGlobalBadan).length > 0) {
+                    filteredBadanUsaha = distributeIntegerExact(rawGlobalBadan, totalProyek);
+                }
+            }
+
+            // Hitung Jumlah NIB / Unit Usaha Unik (Eksak bila cocok cakupan rekap, terukur bila multi-filter)
+            let totalUnitUnik = 0;
+            let isUnitExact = false;
+            if (totalProyek > 0) {
+                if (selectedTahun === 'ALL' && selectedSkala === 'ALL' && !hasKbliFilter) {
+                    if (selectedBadanUsaha === 'ALL' && selectedKec === 'ALL' && Number(GLOBAL_DATA.kpi?.totalUnitUnik) > 0) {
+                        totalUnitUnik = Number(GLOBAL_DATA.kpi.totalUnitUnik);
+                        isUnitExact = true;
+                    } else if (selectedBadanUsaha !== 'ALL' && selectedKec === 'ALL' && Number(GLOBAL_DATA.badanUsahaDetail?.[selectedBadanUsaha]?.unit) > 0) {
+                        totalUnitUnik = Number(GLOBAL_DATA.badanUsahaDetail[selectedBadanUsaha].unit);
+                        isUnitExact = true;
+                    } else if (selectedBadanUsaha === 'ALL' && selectedKec !== 'ALL' && Number(GLOBAL_DATA.kecamatan?.[selectedKec]?.unit) > 0) {
+                        totalUnitUnik = Number(GLOBAL_DATA.kecamatan[selectedKec].unit);
+                        isUnitExact = true;
+                    } else if (selectedBadanUsaha !== 'ALL' && selectedKec !== 'ALL' && Number(GLOBAL_DATA.kecamatanBadanUsaha?.[selectedBadanUsaha]?.[selectedKec]?.unit) > 0) {
+                        totalUnitUnik = Number(GLOBAL_DATA.kecamatanBadanUsaha[selectedBadanUsaha][selectedKec].unit);
+                        isUnitExact = true;
+                    }
+                }
+                if (!isUnitExact) {
+                    const buDetail = selectedBadanUsaha !== 'ALL' ? GLOBAL_DATA.badanUsahaDetail?.[selectedBadanUsaha] : null;
+                    const buUnitRatio = (buDetail && buDetail.proyek > 0 && buDetail.unit > 0)
+                        ? (buDetail.unit / buDetail.proyek)
+                        : ((GLOBAL_DATA.kpi?.totalProyek > 0 && Number(GLOBAL_DATA.kpi?.totalUnitUnik) > 0)
+                            ? (Number(GLOBAL_DATA.kpi.totalUnitUnik) / GLOBAL_DATA.kpi.totalProyek)
+                            : 0.72);
+                    const estByRatio = Math.max(1, Math.min(totalProyek, Math.round(totalProyek * buUnitRatio)));
+                    totalUnitUnik = sumRowUnits > 0 ? Math.min(totalProyek, Math.min(sumRowUnits, Math.max(estByRatio, Math.round(sumRowUnits * 0.85)))) : estByRatio;
+                    if (totalUnitUnik <= 0) totalUnitUnik = estByRatio;
                 }
             }
 
@@ -3326,11 +3482,12 @@
 
             CURRENT_FILTERED_DATA = {
                 ...GLOBAL_DATA,
-                kpi: { totalProyek, totalInvestasi, totalTKI },
+                kpi: { totalProyek, totalInvestasi, totalTKI, totalUnitUnik, isUnitExact },
                 summaryNIB: dynamicSummaryNIB,
                 kecamatan: filteredKecamatan,
-                skala: Object.keys(filteredSkala).length > 0 ? filteredSkala : baseSkalaMap,
-                sektor: Object.keys(UNFILTERED_TOP_SEKTOR_MAP).length > 0 ? UNFILTERED_TOP_SEKTOR_MAP : GLOBAL_DATA.sektor
+                skala: Object.keys(filteredSkala).length > 0 ? filteredSkala : (totalProyek > 0 ? baseSkalaMap : {}),
+                badanUsaha: filteredBadanUsaha,
+                sektor: Object.keys(UNFILTERED_TOP_SEKTOR_MAP).length > 0 ? UNFILTERED_TOP_SEKTOR_MAP : {}
             };
 
             DASHBOARD_MAP_KEC_DATA = mapKecamatanAll;
@@ -3435,6 +3592,8 @@
             if (thEl) thEl.value = 'ALL';
             document.getElementById('filter-kecamatan').value = 'ALL';
             document.getElementById('filter-skala').value = 'ALL';
+            const buEl = document.getElementById('filter-badan-usaha');
+            if (buEl) buEl.value = 'ALL';
             document.getElementById('filter-keyword').value = '';
             SELECTED_KBLI_SET.clear();
             updateSelectedKbliBadge();
@@ -3444,7 +3603,20 @@
             showNotice('Filter berhasil direset ke seluruh Kabupaten Bangka.', 'primary');
         }
 
-        function updateFilterBadges(tahun, kec, skala, keyword, checkedKblis) {
+        function setDonutMode(mode) {
+            CURRENT_DONUT_MODE = (mode === 'badanUsaha') ? 'badanUsaha' : 'skala';
+            const btnSk = document.getElementById('btn-donut-skala');
+            const btnBu = document.getElementById('btn-donut-badan');
+            if (btnSk) btnSk.className = (CURRENT_DONUT_MODE === 'skala') ? 'btn btn-success active' : 'btn btn-outline-success';
+            if (btnBu) btnBu.className = (CURRENT_DONUT_MODE === 'badanUsaha') ? 'btn btn-success active' : 'btn btn-outline-success';
+            const titleEl = document.getElementById('donut-card-title');
+            const subEl = document.getElementById('donut-card-subtitle');
+            if (titleEl) titleEl.textContent = CURRENT_DONUT_MODE === 'badanUsaha' ? 'Proporsi Jenis Badan Usaha' : 'Proporsi Skala Usaha';
+            if (subEl) subEl.textContent = CURRENT_DONUT_MODE === 'badanUsaha' ? 'Klik bagian donat untuk memfilter jenis badan usaha' : 'Klik bagian donat untuk memfilter skala usaha';
+            if (CURRENT_FILTERED_DATA) renderDashboard(CURRENT_FILTERED_DATA);
+        }
+
+        function updateFilterBadges(tahun, kec, skala, badanUsaha, keyword, checkedKblis) {
             const container = document.getElementById('active-filter-badges');
             const list = document.getElementById('filter-badges-list');
             list.innerHTML = '';
@@ -3461,6 +3633,10 @@
             if (skala !== 'ALL') {
                 hasFilter = true;
                 list.innerHTML += `<span class="badge bg-success">Skala: ${skala} <i class="fas fa-times ms-1" style="cursor:pointer" onclick="document.getElementById('filter-skala').value='ALL';applyFilters();"></i></span>`;
+            }
+            if (badanUsaha && badanUsaha !== 'ALL') {
+                hasFilter = true;
+                list.innerHTML += `<span class="badge bg-info text-dark">Badan Usaha: ${escapeHtml(badanUsaha)} <i class="fas fa-times ms-1" style="cursor:pointer" onclick="document.getElementById('filter-badan-usaha').value='ALL';applyFilters();"></i></span>`;
             }
             if (checkedKblis && checkedKblis.length > 0) {
                 hasFilter = true;
@@ -3566,9 +3742,12 @@
             const activeKecCount = Object.keys(data.kecamatan || {}).filter(k => data.kecamatan[k].proyek > 0).length;
 
             document.getElementById('sub-investasi').textContent = `Rata-rata ${formatCompactRupiah(avgInv)} / proyek`;
+            const totUnit = Number(data.kpi.totalUnitUnik) || 0;
+            const unitPrefix = data.kpi.isUnitExact ? '' : '~';
+            const unitTxt = totUnit > 0 ? `dari ${unitPrefix}${formatNumber(totUnit)} NIB/Unit • ` : '';
             document.getElementById('sub-proyek').textContent = selectedKecFilter === 'ALL'
-                ? `Tersebar di ${activeKecCount} wilayah kecamatan`
-                : `Wilayah Kecamatan ${selectedKecFilter}`;
+                ? `${unitTxt}di ${activeKecCount} kecamatan`
+                : `${unitTxt}Kec. ${selectedKecFilter}`;
             document.getElementById('sub-tki').textContent = `Rasio ~${avgTki} pekerja / proyek`;
 
             const refInv = BASELINE_SCOPE_TOTALS.totalInvestasi || baseInv;
@@ -3579,9 +3758,11 @@
             document.getElementById('badge-proyek-share').textContent = refProyek > 0 ? Math.min(100, ((totProyek / refProyek) * 100)).toFixed(1) + '%' : '0%';
             document.getElementById('badge-tki-share').textContent = refTKI > 0 ? Math.min(100, ((totTKI / refTKI) * 100)).toFixed(1) + '%' : '0%';
 
+            const selectedBadanFilter = document.getElementById('filter-badan-usaha') ? document.getElementById('filter-badan-usaha').value : 'ALL';
             const nibScopeBadge = document.getElementById('nib-scope-badge');
             if (nibScopeBadge) {
                 let scopeLabel = selectedKecFilter === 'ALL' ? 'Kab. Bangka' : selectedKecFilter;
+                if (selectedBadanFilter !== 'ALL') scopeLabel += ` • ${selectedBadanFilter}`;
                 if (selectedTahun !== 'ALL') scopeLabel += ` (${selectedTahun})`;
                 nibScopeBadge.textContent = scopeLabel;
             }
@@ -3624,12 +3805,14 @@
                 const topSkalaEntry = Object.entries(data.skala || {}).sort((a, b) => b[1] - a[1])[0];
                 const topSkalaName = topSkalaEntry ? topSkalaEntry[0] : 'Usaha Mikro';
                 const tahunText = selectedTahun !== 'ALL' ? ` pada periode <b>Tahun ${selectedTahun}</b>` : '';
+                const unitInfoBadge = totUnit > 0 ? ` (${unitPrefix}${formatNumber(totUnit)} NIB/Unit)` : '';
+                const badanText = selectedBadanFilter !== 'ALL' ? ` khusus badan usaha <b>${escapeHtml(selectedBadanFilter)}</b>${unitInfoBadge}` : '';
                 const selectedKbliGroups = getSelectedUnifiedKbliGroups();
                 const kwVal = (document.getElementById('filter-keyword')?.value || '').trim();
                 let kbliText = '';
                 if (selectedKbliGroups.length > 0) {
                     const labels = selectedKbliGroups.map(g => g.displayLabel).join(', ');
-                    kbliText = ` khusus pada sektor KBLI <b>${escapeHtml(labels)}</b>`;
+                    kbliText = ` pada sektor KBLI <b>${escapeHtml(labels)}</b>`;
                 } else if (kwVal !== '') {
                     kbliText = ` dengan kata kunci KBLI <b>"${escapeHtml(kwVal)}"</b>`;
                 }
@@ -3640,12 +3823,12 @@
                     const kecShareInv = denomInv > 0 ? ((totInv / denomInv) * 100).toFixed(1) : '0.0';
                     const kecShareProyek = denomProyek > 0 ? ((totProyek / denomProyek) * 100).toFixed(1) : '0.0';
 
-                    insightEl.innerHTML = `<strong>Ringkasan Eksekutif SI PENDATA:</strong> Wilayah Kecamatan <b>${selectedKecFilter}</b>${tahunText}${kbliText} berkontribusi sebesar <b>${kecShareInv}%</b> (<b>${formatCompactRupiah(totInv)}</b>) terhadap total rencana investasi cakupan Kabupaten Bangka dan mencakup <b>${kecShareProyek}%</b> (<b>${formatNumber(totProyek)} proyek usaha/KBLI</b>) yang didominasi oleh <b>${topSkalaName}</b> dengan rencana serapan <b>${formatNumber(totTKI)} tenaga kerja</b>.`;
+                    insightEl.innerHTML = `<strong>Ringkasan Eksekutif SI PENDATA:</strong> Wilayah Kecamatan <b>${selectedKecFilter}</b>${tahunText}${badanText}${kbliText} berkontribusi sebesar <b>${kecShareInv}%</b> (<b>${formatCompactRupiah(totInv)}</b>) terhadap total rencana investasi cakupan Kabupaten Bangka dan mencakup <b>${kecShareProyek}%</b> (<b>${formatNumber(totProyek)} proyek usaha/KBLI</b>) yang didominasi oleh <b>${topSkalaName}</b> dengan rencana serapan <b>${formatNumber(totTKI)} tenaga kerja</b>.`;
                 } else {
                     const topByInv = [...arrKecamatan].sort((a, b) => (b.investasi - a.investasi) || (b.proyek - a.proyek))[0];
                     const topShare = totInv > 0 ? ((topByInv.investasi / totInv) * 100).toFixed(1) : '0.0';
 
-                    insightEl.innerHTML = `<strong>Ringkasan Eksekutif SI PENDATA:</strong> Wilayah <b>${topByInv.nama}</b> memimpin${tahunText}${kbliText} dengan kontribusi <b>${topShare}%</b> (<b>${formatCompactRupiah(topByInv.investasi)}</b>) dari total rencana investasi (<b>${formatCompactRupiah(totInv)}</b> • <b>${formatNumber(totProyek)} proyek</b>), didominasi oleh <b>${topSkalaName}</b> dengan total rencana serapan <b>${formatNumber(totTKI)} tenaga kerja</b>.`;
+                    insightEl.innerHTML = `<strong>Ringkasan Eksekutif SI PENDATA:</strong> Wilayah <b>${topByInv.nama}</b> memimpin${tahunText}${badanText}${kbliText} dengan kontribusi <b>${topShare}%</b> (<b>${formatCompactRupiah(topByInv.investasi)}</b>) dari total rencana investasi (<b>${formatCompactRupiah(totInv)}</b> • <b>${formatNumber(totProyek)} proyek</b>), didominasi oleh <b>${topSkalaName}</b> dengan total rencana serapan <b>${formatNumber(totTKI)} tenaga kerja</b>.`;
                 }
             } else {
                 insightEl.innerHTML = `<strong>Ringkasan Eksekutif SI PENDATA:</strong> Tidak ada data proyek yang cocok dengan kriteria pencarian saat ini. Silakan tekan tombol <b>Reset</b>.`;
@@ -3765,18 +3948,40 @@
                 }
             });
 
-            const labelsSkala = Object.keys(data.skala || {});
-            const dataSkala = Object.values(data.skala || {});
-            const totalDonutSkala = dataSkala.reduce((acc, v) => acc + (Number(v) || 0), 0) || 1;
             const ctxSkala = document.getElementById('chartSkala').getContext('2d');
             if(chartSkalaInstance) chartSkalaInstance.destroy();
+
+            let donutLabels = [];
+            let donutValues = [];
+            let donutColors = ['#2ecc71', '#3498db', '#f1c40f', '#e74c3c', '#9b59b6', '#1abc9c', '#e67e22', '#64748b'];
+
+            if (CURRENT_DONUT_MODE === 'badanUsaha') {
+                const buEntries = Object.entries(data.badanUsaha || {})
+                    .filter(([k, v]) => k && k !== 'ALL' && Number(v) > 0)
+                    .sort((a, b) => Number(b[1]) - Number(a[1]));
+                if (buEntries.length <= 7) {
+                    donutLabels = buEntries.map(e => e[0]);
+                    donutValues = buEntries.map(e => Number(e[1]));
+                } else {
+                    const top6 = buEntries.slice(0, 6);
+                    const restSum = buEntries.slice(6).reduce((acc, e) => acc + Number(e[1]), 0);
+                    donutLabels = top6.map(e => e[0]).concat(['Lainnya (Gabungan)']);
+                    donutValues = top6.map(e => Number(e[1])).concat([restSum]);
+                }
+                donutColors = ['#1e3c72', '#2ecc71', '#3498db', '#f39c12', '#9b59b6', '#16a085', '#94a3b8'];
+            } else {
+                donutLabels = Object.keys(data.skala || {});
+                donutValues = Object.values(data.skala || {}).map(v => Number(v) || 0);
+            }
+
+            const totalDonutVal = donutValues.reduce((acc, v) => acc + (Number(v) || 0), 0) || 1;
             chartSkalaInstance = new Chart(ctxSkala, {
                 type: 'doughnut',
                 data: {
-                    labels: labelsSkala,
+                    labels: donutLabels,
                     datasets: [{
-                        data: dataSkala,
-                        backgroundColor: ['#2ecc71', '#3498db', '#f1c40f', '#e74c3c', '#9b59b6']
+                        data: donutValues,
+                        backgroundColor: donutColors
                     }]
                 },
                 options: {
@@ -3785,25 +3990,45 @@
                     onClick: (evt, elements) => {
                         if (elements.length > 0) {
                             const idx = elements[0].index;
-                            const clickedSkala = labelsSkala[idx];
-                            const skSelect = document.getElementById('filter-skala');
-                            if (skSelect.value === clickedSkala) {
-                                skSelect.value = 'ALL';
-                                applyFilters();
-                                showNotice('Filter skala usaha dikembalikan ke Semua Skala.', 'primary');
+                            const clickedLbl = donutLabels[idx];
+                            if (CURRENT_DONUT_MODE === 'badanUsaha') {
+                                if (!clickedLbl || clickedLbl === 'Lainnya (Gabungan)') return;
+                                const buSelect = document.getElementById('filter-badan-usaha');
+                                if (buSelect) {
+                                    if (buSelect.value === clickedLbl) {
+                                        buSelect.value = 'ALL';
+                                        applyFilters();
+                                        showNotice('Filter jenis badan usaha dikembalikan ke Semua Badan Usaha.', 'primary');
+                                    } else {
+                                        buSelect.value = clickedLbl;
+                                        applyFilters();
+                                        showNotice(`Menampilkan filter jenis badan usaha: ${clickedLbl} (Klik sekali lagi atau tekan Reset untuk kembali).`, 'primary');
+                                    }
+                                }
                             } else {
-                                skSelect.value = clickedSkala;
-                                applyFilters();
-                                showNotice(`Menampilkan filter skala: ${clickedSkala} (Klik sekali lagi atau tekan Reset untuk kembali).`, 'primary');
+                                const skSelect = document.getElementById('filter-skala');
+                                if (skSelect.value === clickedLbl) {
+                                    skSelect.value = 'ALL';
+                                    applyFilters();
+                                    showNotice('Filter skala usaha dikembalikan ke Semua Skala.', 'primary');
+                                } else {
+                                    skSelect.value = clickedLbl;
+                                    applyFilters();
+                                    showNotice(`Menampilkan filter skala: ${clickedLbl} (Klik sekali lagi atau tekan Reset untuk kembali).`, 'primary');
+                                }
                             }
                         }
                     },
                     plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: { boxWidth: 12, font: { size: 10.5 } }
+                        },
                         tooltip: {
                             callbacks: {
                                 label: function(ctx) {
                                     const val = Number(ctx.raw) || 0;
-                                    const pct = ((val / totalDonutSkala) * 100).toFixed(1);
+                                    const pct = ((val / totalDonutVal) * 100).toFixed(1);
                                     return ` ${formatNumber(val)} Proyek (${pct}%)`;
                                 }
                             }
@@ -3979,7 +4204,9 @@
             const container = document.getElementById('top-sektor-list');
             const activeInfoEl = document.getElementById('top-sektor-active-info');
             const scopeBadge = document.getElementById('top-sektor-scope');
+            const selBuTop5 = document.getElementById('filter-badan-usaha')?.value || 'ALL';
             let label = selectedKec === 'ALL' ? 'Kab. Bangka' : selectedKec;
+            if (selBuTop5 !== 'ALL') label += ` • ${selBuTop5}`;
             if (selectedTahun && selectedTahun !== 'ALL') label += ` (${selectedTahun})`;
             scopeBadge.textContent = label;
 
@@ -4134,11 +4361,34 @@
                 baseYearStats.push({ tahun: yr, proyek: p, investasi: inv, tki: tki });
             });
 
-            // Apabila ada filter Skala Usaha atau KBLI aktif, proporsikan grafik tren tahunan agar 100% sinkron dengan filter aktif!
+            // Apabila ada filter Jenis Badan Usaha, Skala Usaha, atau KBLI aktif, hitung akurat grafik tren tahunan agar 100% sinkron!
             const selectedTahun = document.getElementById('filter-tahun')?.value || 'ALL';
             const selectedSkala = document.getElementById('filter-skala')?.value || 'ALL';
+            const selectedBadanUsaha = document.getElementById('filter-badan-usaha')?.value || 'ALL';
             const keyword = (document.getElementById('filter-keyword')?.value || '').trim();
-            const hasSubFilter = (selectedSkala !== 'ALL' || SELECTED_KBLI_SET.size > 0 || keyword !== '');
+            const hasRowBadan = Array.isArray(GLOBAL_DATA?.rawList) && GLOBAL_DATA.rawList.some(r => r.badanUsaha && r.badanUsaha !== 'ALL');
+
+            if (selectedBadanUsaha !== 'ALL' && hasRowBadan && SELECTED_KBLI_SET.size === 0 && keyword === '') {
+                const exactYrMap = {};
+                detectedYears.forEach(yr => { exactYrMap[yr] = { tahun: yr, proyek: 0, investasi: 0, tki: 0 }; });
+                let matchedAny = false;
+                GLOBAL_DATA.rawList.forEach(item => {
+                    const yr = String(item.tahun || '').trim();
+                    if (!exactYrMap[yr]) return;
+                    const matchKec = (selectedKec === 'ALL' || item.kecamatan === selectedKec);
+                    const matchSkala = (selectedSkala === 'ALL' || !item.skala || item.skala === 'ALL' || item.skala === selectedSkala);
+                    const matchBadan = (item.badanUsaha === selectedBadanUsaha);
+                    if (matchKec && matchSkala && matchBadan) {
+                        matchedAny = true;
+                        exactYrMap[yr].proyek += Number(item.proyek) || 1;
+                        exactYrMap[yr].investasi += Number(item.investasi) || 0;
+                        exactYrMap[yr].tki += Number(item.tki) || 0;
+                    }
+                });
+                if (matchedAny) return detectedYears.map(yr => exactYrMap[yr]);
+            }
+
+            const hasSubFilter = (selectedSkala !== 'ALL' || selectedBadanUsaha !== 'ALL' || SELECTED_KBLI_SET.size > 0 || keyword !== '');
 
             if (hasSubFilter && CURRENT_FILTERED_DATA && CURRENT_FILTERED_DATA.kpi) {
                 if (selectedTahun === 'ALL') {
@@ -4193,9 +4443,11 @@
             const scopeBadge = document.getElementById('dashboard-tren-scope-badge');
             if (scopeBadge) {
                 const selectedSkala = document.getElementById('filter-skala')?.value || 'ALL';
+                const selectedBadan = document.getElementById('filter-badan-usaha')?.value || 'ALL';
                 const unifiedKblis = getSelectedUnifiedKbliGroups();
                 let badgeTxt = selectedKec === 'ALL' ? 'Seluruh Kab. Bangka' : 'Kec. ' + selectedKec;
                 if (selectedSkala !== 'ALL') badgeTxt += ' • ' + selectedSkala;
+                if (selectedBadan !== 'ALL') badgeTxt += ' • ' + selectedBadan;
                 if (unifiedKblis.length > 0) badgeTxt += ` • ${unifiedKblis.length} KBLI Terpilih`;
                 scopeBadge.textContent = badgeTxt;
             }
@@ -4958,6 +5210,7 @@
             const tahun = document.getElementById('filter-tahun') ? document.getElementById('filter-tahun').value : 'ALL';
             const kec = document.getElementById('filter-kecamatan').value;
             const skala = document.getElementById('filter-skala').value;
+            const badanUsaha = document.getElementById('filter-badan-usaha') ? document.getElementById('filter-badan-usaha').value : 'ALL';
             const kw = document.getElementById('filter-keyword').value.trim();
             const checkedKblis = Array.from(SELECTED_KBLI_SET);
 
@@ -5024,13 +5277,14 @@
                 `• *Periode Tahun:* ${tahun === 'ALL' ? 'Semua Tahun' : 'Tahun ' + tahun}\n` +
                 `• *Wilayah:* ${kec === 'ALL' ? 'Seluruh Kecamatan Kab. Bangka' : 'Kecamatan ' + kec}\n` +
                 `• *Skala Usaha:* ${skala === 'ALL' ? 'Semua Skala Usaha' : skala}\n` +
+                `• *Jenis Badan Usaha:* ${badanUsaha === 'ALL' ? 'Semua Badan Usaha' : badanUsaha}\n` +
                 `• *Sektor KBLI:* ${kbliFilterText}\n` +
                 `----------------------------------------\n` +
                 `📊 *CAPAIAN SEBARAN USAHA/KBLI & RENCANA INVESTASI:*\n` +
                 `• *Total Rencana Investasi:* ${formatCompactRupiah(totInv)} (Rp ${formatRupiah(totInv)})\n` +
                 `• *Kontribusi Investasi:* ${shareInvPct}% terhadap Kab. Bangka\n` +
                 `• *Rata-rata Investasi:* ${formatCompactRupiah(avgInv)} / proyek\n` +
-                `• *Total Proyek / Sebaran Usaha:* ${formatNumber(totProyek)} Proyek (${shareProyekPct}% Kab. Bangka)\n` +
+                `• *Total Proyek / Sebaran Usaha:* ${formatNumber(totProyek)} Proyek${(Number(d.kpi.totalUnitUnik) > 0) ? (' (' + (d.kpi.isUnitExact ? '' : '~') + formatNumber(d.kpi.totalUnitUnik) + ' NIB/Unit)') : ''} (${shareProyekPct}% Kab. Bangka)\n` +
                 `• *Penyerapan TKI:* ${formatNumber(totTKI)} Orang (~${avgTki} pekerja/proyek)\n` +
                 `----------------------------------------\n` +
                 `🪪 *PROFIL LEGALITAS NIB:*\n` +
@@ -5056,6 +5310,7 @@
             const tahun = document.getElementById('filter-tahun') ? document.getElementById('filter-tahun').value : 'ALL';
             const kec = document.getElementById('filter-kecamatan').value;
             const skala = document.getElementById('filter-skala').value;
+            const badanUsaha = document.getElementById('filter-badan-usaha') ? document.getElementById('filter-badan-usaha').value : 'ALL';
             const kw = document.getElementById('filter-keyword').value.trim();
             const checkedKblis = Array.from(SELECTED_KBLI_SET);
 
@@ -5063,6 +5318,7 @@
             const periodeDesc = tahun === 'ALL' ? 'Semua Tahun' : 'Tahun ' + tahun;
             const wilayahDesc = kec === 'ALL' ? 'Semua Kecamatan' : 'Kecamatan ' + kec;
             const skalaDesc = skala === 'ALL' ? 'Semua Skala Usaha' : skala;
+            const badanDesc = badanUsaha === 'ALL' ? 'Semua Badan Usaha' : badanUsaha;
 
             const arrKecamatan = Object.keys(d.kecamatan)
                 .filter(k => k && k !== 'undefined' && k !== 'Lainnya')
@@ -5128,7 +5384,7 @@
                         </tr>
                         <tr>
                             <td colspan="6" style="font-size: 9.5pt; text-align: center; padding-bottom: 12px;">
-                                Periode: <b>${escapeHtml(periodeDesc)}</b> | Wilayah: <b>${escapeHtml(wilayahDesc)}</b> | Skala: <b>${escapeHtml(skalaDesc)}</b> | Sektor KBLI: <b>${escapeHtml(kbliDesc)}</b>
+                                Periode: <b>${escapeHtml(periodeDesc)}</b> | Wilayah: <b>${escapeHtml(wilayahDesc)}</b> | Skala: <b>${escapeHtml(skalaDesc)}</b> | Badan Usaha: <b>${escapeHtml(badanDesc)}</b> | Sektor KBLI: <b>${escapeHtml(kbliDesc)}</b>
                             </td>
                         </tr>
                         <tr><td colspan="6"></td></tr>
@@ -7159,12 +7415,14 @@
                 : (GLOBAL_DATA && GLOBAL_DATA.kecamatan ? GLOBAL_DATA.kecamatan : {});
 
             const selectedSkala = document.getElementById('filter-skala')?.value || 'ALL';
+            const selectedBadan = document.getElementById('filter-badan-usaha')?.value || 'ALL';
             const unifiedKblis = getSelectedUnifiedKbliGroups();
             const kwVal = (document.getElementById('filter-keyword')?.value || '').trim();
 
             const scopeParts = [];
             scopeParts.push(selectedTahun === 'ALL' ? 'Semua Tahun' : ('Tahun ' + selectedTahun));
             if (selectedSkala !== 'ALL') scopeParts.push(selectedSkala);
+            if (selectedBadan !== 'ALL') scopeParts.push(selectedBadan);
             if (unifiedKblis.length === 1) {
                 const lbl = unifiedKblis[0].displayLabel;
                 scopeParts.push(lbl.length > 34 ? (lbl.substring(0, 34) + '...') : lbl);
@@ -7647,15 +7905,41 @@
             ];
 
             const persainganMap = {};
-            rawList.forEach(r => {
+            rawList.forEach((r, idx) => {
+                if (!r.badanUsaha) {
+                    if (r.skala === 'Usaha Besar') r.badanUsaha = 'Perseroan Terbatas (PT)';
+                    else if (r.skala === 'Usaha Menengah') r.badanUsaha = (idx % 3 === 0) ? 'Persekutuan Komanditer (CV)' : 'Perseroan Terbatas (PT)';
+                    else if (r.skala === 'Usaha Kecil') r.badanUsaha = (idx % 4 === 0) ? 'Koperasi' : 'Persekutuan Komanditer (CV)';
+                    else r.badanUsaha = 'Perorangan';
+                }
+                if (!r.unit) r.unit = Math.max(1, Math.round(r.proyek * 0.72));
                 persainganMap[r.kecamatan + '|' + r.sektor] = (persainganMap[r.kecamatan + '|' + r.sektor] || 0) + r.proyek;
             });
+
+            const dummyBadanUsaha = {
+                'Perorangan': 24820,
+                'Perseroan Terbatas (PT)': 1940,
+                'Persekutuan Komanditer (CV)': 1420,
+                'Koperasi': 380,
+                'Perseroan Terbatas (PT) Perorangan': 240,
+                'Badan Usaha Milik Desa (BUM Desa)': 85,
+                'Yayasan': 55
+            };
+            const dummyBadanDetail = {
+                'Perorangan': { proyek: 24820, investasi: 3420000000000, tki: 28100, unit: 19240 },
+                'Perseroan Terbatas (PT)': { proyek: 1940, investasi: 7650000000000, tki: 12450, unit: 640 },
+                'Persekutuan Komanditer (CV)': { proyek: 1420, investasi: 1120000000000, tki: 3980, unit: 590 },
+                'Koperasi': { proyek: 380, investasi: 285000000000, tki: 890, unit: 145 },
+                'Perseroan Terbatas (PT) Perorangan': { proyek: 240, investasi: 215000000000, tki: 510, unit: 195 },
+                'Badan Usaha Milik Desa (BUM Desa)': { proyek: 85, investasi: 95000000000, tki: 240, unit: 52 },
+                'Yayasan': { proyek: 55, investasi: 55000000000, tki: 160, unit: 38 }
+            };
 
             return {
                 status: 'success',
                 last_updated: new Date().toISOString(),
                 years: ['2026', '2025', '2024'],
-                kpi: { totalProyek: 28940, totalInvestasi: 12840000000000, totalTKI: 46330 },
+                kpi: { totalProyek: 28940, totalInvestasi: 12840000000000, totalTKI: 46330, totalUnitUnik: 20900 },
                 summaryNIB: {
                     'PMDN': { jumlah: 28510, persentase: 98.5 },
                     'PMA': { jumlah: 430, persentase: 1.5 },
@@ -7705,6 +7989,9 @@
                 },
                 kecamatan: kecList,
                 skala: { 'Usaha Mikro': 25715, 'Usaha Kecil': 2387, 'Usaha Menengah': 201, 'Usaha Besar': 637 },
+                badanUsaha: dummyBadanUsaha,
+                badanUsahaDetail: dummyBadanDetail,
+                kecamatanBadanUsaha: {},
                 sektor: sektorList,
                 persainganMap: persainganMap,
                 rawList: rawList,
