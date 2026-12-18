@@ -989,16 +989,16 @@
                 </div>
             </div>
 
-            <!-- Panel Filter Realisasi LKPM -->
+            <!-- Panel Filter Realisasi LKPM (2 Baris Simetris — Responsif HP, Tablet & Laptop) -->
             <div class="filter-panel mb-3">
-                <div class="row g-2 align-items-end">
-                    <div class="col-6 col-md-2">
+                <div class="row g-2 align-items-end mb-2">
+                    <div class="col-6 col-md-3">
                         <label class="form-label small fw-bold text-muted mb-1"><i class="fas fa-calendar-check me-1 text-danger"></i> Tahun LKPM</label>
                         <select class="form-select form-select-sm border bg-light" id="lkpm-filter-tahun" onchange="renderRealisasiLKPM()">
                             <option value="ALL">Semua Tahun</option>
                         </select>
                     </div>
-                    <div class="col-6 col-md-2">
+                    <div class="col-6 col-md-3">
                         <label class="form-label small fw-bold text-muted mb-1"><i class="fas fa-clock me-1 text-warning"></i> Periode Triwulan</label>
                         <select class="form-select form-select-sm border bg-light" id="lkpm-filter-tw" onchange="renderRealisasiLKPM()">
                             <option value="ALL">Semua Triwulan (TW I-IV)</option>
@@ -1008,7 +1008,7 @@
                             <option value="4">Triwulan IV / Sem. II (TW IV)</option>
                         </select>
                     </div>
-                    <div class="col-6 col-md-2">
+                    <div class="col-6 col-md-3">
                         <label class="form-label small fw-bold text-muted mb-1"><i class="fas fa-map-marker-alt me-1 text-primary"></i> Wilayah Kecamatan</label>
                         <select class="form-select form-select-sm border bg-light" id="lkpm-filter-kec" onchange="renderRealisasiLKPM()">
                             <option value="ALL">Semua Kecamatan</option>
@@ -1022,7 +1022,7 @@
                             <option value="Pemali">Pemali</option>
                         </select>
                     </div>
-                    <div class="col-6 col-md-2">
+                    <div class="col-6 col-md-3">
                         <label class="form-label small fw-bold text-muted mb-1"><i class="fas fa-layer-group me-1 text-success"></i> Skala Usaha (PP 7/2021)</label>
                         <select class="form-select form-select-sm border bg-light" id="lkpm-filter-skala" onchange="renderRealisasiLKPM()">
                             <option value="ALL">Semua Skala Usaha</option>
@@ -1032,7 +1032,9 @@
                             <option value="Usaha Mikro">Usaha Mikro (Dikecualikan)</option>
                         </select>
                     </div>
-                    <div class="col-6 col-md-2">
+                </div>
+                <div class="row g-2 align-items-end">
+                    <div class="col-12 col-md-3">
                         <label class="form-label small fw-bold text-muted mb-1"><i class="fas fa-flag me-1 text-info"></i> Status Modal</label>
                         <select class="form-select form-select-sm border bg-light" id="lkpm-filter-status" onchange="renderRealisasiLKPM()">
                             <option value="ALL">Semua (PMDN &amp; PMA)</option>
@@ -1040,7 +1042,13 @@
                             <option value="PMA">Khusus PMA</option>
                         </select>
                     </div>
-                    <div class="col-6 col-md-2 d-flex gap-1">
+                    <div class="col-12 col-md-6">
+                        <label class="form-label small fw-bold text-muted mb-1"><i class="fas fa-industry me-1 text-secondary"></i> Sektor Usaha (LKPM)</label>
+                        <select class="form-select form-select-sm border bg-light" id="lkpm-filter-sektor" onchange="renderRealisasiLKPM()">
+                            <option value="ALL">Semua Sektor Usaha</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-3 d-flex gap-1 mt-1 mt-md-0">
                         <button class="btn btn-sm btn-outline-secondary fw-semibold flex-fill" onclick="resetLkpmFilters()" title="Reset Filter LKPM">
                             <i class="fas fa-undo"></i> Reset
                         </button>
@@ -1124,7 +1132,7 @@
                 <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
                     <div>
                         <h5 class="fw-bold mb-0"><i class="fas fa-map-marked-alt text-success me-2"></i>Peta Sebaran Realisasi Investasi &amp; Kepatuhan LKPM Kabupaten Bangka</h5>
-                        <small class="text-muted">Batas wilayah 8 kecamatan mengacu Peta Administrasi Kabupaten Bangka — gradasi warna mengikuti filter <b>Tahun</b>, <b>Triwulan</b>, <b>Skala</b>, &amp; <b>PMDN/PMA</b></small>
+                        <small class="text-muted">Batas wilayah 8 kecamatan mengacu Peta Administrasi Kabupaten Bangka — gradasi warna mengikuti filter <b>Tahun</b>, <b>Triwulan</b>, <b>Skala</b>, <b>PMDN/PMA</b>, &amp; <b>Sektor</b></small>
                     </div>
                     <div class="d-flex align-items-center flex-wrap gap-2 no-print">
                         <span class="badge bg-success bg-opacity-10 text-success border border-success" id="lkpm-map-scope-badge">Semua Periode</span>
@@ -1215,11 +1223,12 @@
 
                 <div class="col-lg-5">
                     <div class="card p-4 h-100">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
                             <div>
                                 <h5 class="fw-bold mb-0"><i class="fas fa-industry text-warning me-2"></i>Top Sektor Realisasi Investasi (LKPM)</h5>
-                                <small class="text-muted">Kontribusi sektor usaha berdasarkan nilai realisasi LKPM</small>
+                                <small class="text-muted">Dinamis mengikuti filter aktif — klik baris sektor untuk filter cepat</small>
                             </div>
+                            <span class="badge bg-light text-dark border small" id="lkpm-sektor-scope-badge">Semua Periode</span>
                         </div>
                         <div id="lkpm-top-sektor-list" class="d-flex flex-column gap-2" style="max-height: 410px; overflow-y: auto;"></div>
                     </div>
@@ -1944,9 +1953,9 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script>
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzNq0H729ZOnhnM5g28EQUwGMPpaqK_WO7_pVX38JSv0aphUHDrz-Inbhn3mJAs-78Brg/exec'; // <-- GANTI / PASTE URL NEW DEPLOYMENT APPS SCRIPT v20 DI SINI
-        const LOCAL_STORAGE_KEY = 'SIPENDATA_BANGKA_CACHE_V35';
-        const LEGACY_STORAGE_KEYS = ['SIPENDATA_BANGKA_CACHE_V34', 'SIPENDATA_BANGKA_CACHE_V33', 'SIPENDATA_BANGKA_CACHE_V32', 'SIPENDATA_BANGKA_CACHE_V31', 'SIPENDATA_BANGKA_CACHE_V30', 'SIPENDATA_BANGKA_CACHE_V29', 'SIPENDATA_BANGKA_CACHE_V28', 'SIPENDATA_BANGKA_CACHE_V27', 'SIPENDATA_BANGKA_CACHE_V26', 'SIPENDATA_BANGKA_CACHE_V25', 'SIPENDATA_BANGKA_CACHE_V24', 'SIPENDATA_BANGKA_CACHE_V23', 'SIPENDATA_BANGKA_CACHE_V22', 'SIPENDATA_BANGKA_CACHE_V21', 'SIPENDATA_BANGKA_CACHE_V20', 'SIPENDATA_BANGKA_CACHE_V19', 'SIPENDATA_BANGKA_CACHE_V18', 'SIPENDATA_BANGKA_CACHE_V17', 'SIPENDATA_BANGKA_CACHE_V14', 'SIPENDATA_BANGKA_CACHE_V13', 'MENDATA_BANGKA_CACHE_V12', 'MENDATA_BANGKA_CACHE_V11', 'MENDATA_BANGKA_CACHE_V10', 'MENDATA_BANGKA_CACHE_V9', 'MENDATA_BANGKA_CACHE_V8'];
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx-k4tIWOIRSBW3iThwP2-fF1pt1-0FpAPhrkVl9PJrGeYxWXqMe_b0oETCVEhFIZS_cQ/exec'; // <-- GANTI / PASTE URL NEW DEPLOYMENT APPS SCRIPT v21 DI SINI
+        const LOCAL_STORAGE_KEY = 'SIPENDATA_BANGKA_CACHE_V36';
+        const LEGACY_STORAGE_KEYS = ['SIPENDATA_BANGKA_CACHE_V35', 'SIPENDATA_BANGKA_CACHE_V34', 'SIPENDATA_BANGKA_CACHE_V33', 'SIPENDATA_BANGKA_CACHE_V32', 'SIPENDATA_BANGKA_CACHE_V31', 'SIPENDATA_BANGKA_CACHE_V30', 'SIPENDATA_BANGKA_CACHE_V29', 'SIPENDATA_BANGKA_CACHE_V28', 'SIPENDATA_BANGKA_CACHE_V27', 'SIPENDATA_BANGKA_CACHE_V26', 'SIPENDATA_BANGKA_CACHE_V25', 'SIPENDATA_BANGKA_CACHE_V24', 'SIPENDATA_BANGKA_CACHE_V23', 'SIPENDATA_BANGKA_CACHE_V22', 'SIPENDATA_BANGKA_CACHE_V21', 'SIPENDATA_BANGKA_CACHE_V20', 'SIPENDATA_BANGKA_CACHE_V19', 'SIPENDATA_BANGKA_CACHE_V18', 'SIPENDATA_BANGKA_CACHE_V17', 'SIPENDATA_BANGKA_CACHE_V14', 'SIPENDATA_BANGKA_CACHE_V13', 'MENDATA_BANGKA_CACHE_V12', 'MENDATA_BANGKA_CACHE_V11', 'MENDATA_BANGKA_CACHE_V10', 'MENDATA_BANGKA_CACHE_V9', 'MENDATA_BANGKA_CACHE_V8'];
         const DEFAULT_REQUIRED_YEARS = ['2026', '2025', '2024'];
 
         let GLOBAL_DATA = null;
@@ -2348,7 +2357,7 @@
                 try {
                     const cachedData = JSON.parse(cachedStr);
                     if (cachedData && cachedData.kpi && (Number(cachedData.kpi.totalProyek) > 0 || Number(cachedData.kpi.totalInvestasi) > 0) && cachedData.kecamatan && Object.keys(cachedData.kecamatan).length > 0) {
-                        if (!cachedData.lkpm || !cachedData.lkpm.aggList || cachedData.lkpm.aggList.length === 0) {
+                        if (!cachedData.lkpm || ((!cachedData.lkpm.aggList || cachedData.lkpm.aggList.length === 0) && (!cachedData.lkpm.compactAgg || cachedData.lkpm.compactAgg.length === 0))) {
                             cachedData.lkpm = DEFAULT_LKPM_DATA;
                         }
                         GLOBAL_DATA = hydrateDashboardPayload(cachedData);
@@ -2408,10 +2417,16 @@
 
         function serializeDashboardForCache(data) {
             try {
-                if (data && Array.isArray(data.compactRaw) && data.compactDict) {
+                if (data && typeof data === 'object') {
                     const slim = { ...data };
-                    delete slim.rawList;
-                    delete slim.persainganMap;
+                    if (Array.isArray(slim.compactRaw) && slim.compactDict) {
+                        delete slim.rawList;
+                        delete slim.persainganMap;
+                    }
+                    if (slim.lkpm && Array.isArray(slim.lkpm.compactAgg) && slim.lkpm.compactDict) {
+                        slim.lkpm = { ...slim.lkpm };
+                        delete slim.lkpm.aggList;
+                    }
                     return JSON.stringify(slim);
                 }
                 return JSON.stringify(data);
@@ -2479,6 +2494,32 @@
                     data.badanUsahaDetail[k] = tmpBu[k];
                 });
             }
+            // Dekompresi cepat LKPM compactDict + compactAgg -> lkpm.aggList (mendukung filter Sektor Kolom S)
+            if (data.lkpm && Array.isArray(data.lkpm.compactAgg) && data.lkpm.compactDict && (!Array.isArray(data.lkpm.aggList) || data.lkpm.aggList.length === 0)) {
+                const ld = data.lkpm.compactDict;
+                const dTh = ld.th || [];
+                const dTw = ld.tw || [];
+                const dKec = ld.kec || [];
+                const dSk = ld.sk || [];
+                const dSt = ld.st || [];
+                const dSek = ld.sek || [];
+                const arrL = new Array(data.lkpm.compactAgg.length);
+                for (let i = 0; i < data.lkpm.compactAgg.length; i++) {
+                    const c = data.lkpm.compactAgg[i];
+                    arrL[i] = {
+                        th: dTh[c[0]] || '',
+                        tw: dTw[c[1]] || '1',
+                        kec: dKec[c[2]] || 'Belum Terlacak',
+                        sk: dSk[c[3]] || 'Usaha Kecil',
+                        st: dSt[c[4]] || 'PMDN',
+                        sek: dSek[c[5]] || 'ALL',
+                        lap: Number(c[6]) || 0,
+                        inv: Number(c[7]) || 0,
+                        tki: Number(c[8]) || 0
+                    };
+                }
+                data.lkpm.aggList = arrL;
+            }
             return data;
         }
 
@@ -2507,7 +2548,7 @@
 
                     // Pelindung Anti-Nol: Hanya perbarui tampilan jika data dari server benar-benar berisi proyek (> 0)
                     if (data && data.kpi && (Number(data.kpi.totalProyek) > 0 || Number(data.kpi.totalInvestasi) > 0) && data.kecamatan && Object.keys(data.kecamatan).length > 0) {
-                        if (!data.lkpm || !data.lkpm.aggList || data.lkpm.aggList.length === 0) {
+                        if (!data.lkpm || ((!data.lkpm.aggList || data.lkpm.aggList.length === 0) && (!data.lkpm.compactAgg || data.lkpm.compactAgg.length === 0))) {
                             data.lkpm = (GLOBAL_DATA && GLOBAL_DATA.lkpm) ? GLOBAL_DATA.lkpm : DEFAULT_LKPM_DATA;
                         }
                         safeStorageSet(LOCAL_STORAGE_KEY, serializeDashboardForCache(data));
@@ -2969,6 +3010,49 @@
                 });
                 if (prevUnrepVal === 'NEVER' || sortedYears.includes(prevUnrepVal)) {
                     unrepThSelect.value = prevUnrepVal;
+                }
+            }
+
+            const sekSelect = document.getElementById('lkpm-filter-sektor');
+            if (sekSelect) {
+                const prevSek = sekSelect.value || 'ALL';
+                const lkpmSrc = getActiveLkpmSource();
+                const sekTotalsMap = {};
+
+                if (lkpmSrc && lkpmSrc.sektor && Object.keys(lkpmSrc.sektor).length > 0) {
+                    Object.keys(lkpmSrc.sektor).forEach(s => {
+                        if (!s || s === 'ALL') return;
+                        sekTotalsMap[s] = {
+                            inv: Number(lkpmSrc.sektor[s].investasi) || 0,
+                            lap: Number(lkpmSrc.sektor[s].laporan) || 0
+                        };
+                    });
+                }
+                if (lkpmSrc && Array.isArray(lkpmSrc.aggList)) {
+                    lkpmSrc.aggList.forEach(r => {
+                        if (r.sek && r.sek !== 'ALL' && !sekTotalsMap[r.sek]) {
+                            sekTotalsMap[r.sek] = { inv: 0, lap: 0 };
+                        }
+                        if (r.sek && r.sek !== 'ALL' && (!lkpmSrc.sektor || !lkpmSrc.sektor[r.sek])) {
+                            sekTotalsMap[r.sek].inv += Number(r.inv) || 0;
+                            sekTotalsMap[r.sek].lap += Number(r.lap) || 0;
+                        }
+                    });
+                }
+
+                const sortedSektors = Object.keys(sekTotalsMap).sort((a, b) =>
+                    (sekTotalsMap[b].inv - sekTotalsMap[a].inv) || (sekTotalsMap[b].lap - sekTotalsMap[a].lap)
+                );
+
+                sekSelect.innerHTML = '<option value="ALL">Semua Sektor Usaha</option>';
+                sortedSektors.forEach(s => {
+                    const info = sekTotalsMap[s];
+                    const suffix = info.inv > 0 ? formatCompactRupiah(info.inv) : `${formatNumber(info.lap)} Lap`;
+                    sekSelect.innerHTML += `<option value="${escapeHtml(s)}">${escapeHtml(s)} (${suffix})</option>`;
+                });
+
+                if (prevSek === 'ALL' || sortedSektors.includes(prevSek)) {
+                    sekSelect.value = prevSek;
                 }
             }
         }
@@ -4548,6 +4632,8 @@
             document.getElementById('lkpm-filter-kec').value = 'ALL';
             document.getElementById('lkpm-filter-skala').value = 'ALL';
             document.getElementById('lkpm-filter-status').value = 'ALL';
+            const sekEl = document.getElementById('lkpm-filter-sektor');
+            if (sekEl) sekEl.value = 'ALL';
             renderRealisasiLKPM();
             showNotice('Filter Realisasi LKPM berhasil direset.', 'primary');
         }
@@ -4566,6 +4652,20 @@
             renderRealisasiLKPM();
         }
 
+        function toggleLkpmSektorFilter(sektorName) {
+            const el = document.getElementById('lkpm-filter-sektor');
+            if (!el) return;
+            if (el.value === sektorName) {
+                el.value = 'ALL';
+                renderRealisasiLKPM();
+                showNotice('Filter sektor LKPM dikembalikan ke Semua Sektor Usaha.', 'primary');
+            } else {
+                el.value = sektorName;
+                renderRealisasiLKPM();
+                showNotice(`Menampilkan filter sektor LKPM: ${sektorName} (Klik sekali lagi atau tekan Reset untuk kembali).`, 'primary');
+            }
+        }
+
         function renderRealisasiLKPM() {
             const lkpmSrc = getActiveLkpmSource();
             if (!lkpmSrc || !lkpmSrc.aggList) return;
@@ -4577,6 +4677,21 @@
             const fKec = document.getElementById('lkpm-filter-kec')?.value || 'ALL';
             const fSkala = document.getElementById('lkpm-filter-skala')?.value || 'ALL';
             const fStatus = document.getElementById('lkpm-filter-status')?.value || 'ALL';
+            const fSektor = document.getElementById('lkpm-filter-sektor')?.value || 'ALL';
+
+            const hasRowSektor = lkpmSrc.aggList.some(r => r.sek && r.sek !== 'ALL');
+
+            // Fallback rasio sektor apabila membuka cache lama / mode offline sebelum klik Update Semua Rekap Data
+            let fbInvRatio = 1, fbLapRatio = 1, fbTkiRatio = 1;
+            if (fSektor !== 'ALL' && !hasRowSektor && lkpmSrc.sektor && lkpmSrc.sektor[fSektor]) {
+                const sObj = lkpmSrc.sektor[fSektor];
+                const totInvBase = Number(lkpmSrc.kpi?.totalInvestasi) || 1;
+                const totLapBase = Number(lkpmSrc.kpi?.totalLaporan) || 1;
+                const totTkiBase = Number(lkpmSrc.kpi?.totalTKI) || 1;
+                fbInvRatio = (Number(sObj.investasi) || 0) / totInvBase;
+                fbLapRatio = (Number(sObj.laporan) || 0) / totLapBase;
+                fbTkiRatio = (Number(sObj.tki) || 0) / totTkiBase;
+            }
 
             const validKecs = ['Sungailiat', 'Riau Silip', 'Merawang', 'Puding Besar', 'Bakam', 'Mendo Barat', 'Belinyu', 'Pemali'];
             const kecStats = {};
@@ -4586,7 +4701,6 @@
             const skalaStats = {};
             skalaOrder.forEach(s => { skalaStats[s] = { lap: 0, inv: 0, tki: 0 }; });
 
-            // Deteksi seluruh tahun secara dinamis (termasuk 2027 dst.)
             const yearSet = new Set(['2021', '2022', '2023', '2024', '2025', '2026']);
             lkpmSrc.aggList.forEach(r => {
                 if (r.th && /^\d{4}$/.test(String(r.th).trim())) yearSet.add(String(r.th).trim());
@@ -4594,6 +4708,8 @@
             const yearsOrder = Array.from(yearSet).sort((a, b) => Number(a) - Number(b));
             const yearStats = {};
             yearsOrder.forEach(y => { yearStats[y] = { lap: 0, inv: 0, tki: 0 }; });
+
+            const dynamicSektorStats = {};
 
             let totalLap = 0, totalInv = 0, totalTki = 0;
             let invPMA = 0, invPMDN = 0, lapPMA = 0, lapPMDN = 0;
@@ -4604,44 +4720,83 @@
                 const matchKec = (fKec === 'ALL' || row.kec === fKec);
                 const matchSkala = (fSkala === 'ALL' || row.sk === fSkala);
                 const matchStatus = (fStatus === 'ALL' || row.st === fStatus);
+                const matchSektor = (fSektor === 'ALL' || !hasRowSektor || row.sek === fSektor);
 
-                if (matchTahun && matchTw && matchKec && matchStatus) {
+                const rLap = (fSektor !== 'ALL' && !hasRowSektor) ? (row.lap * fbLapRatio) : row.lap;
+                const rInv = (fSektor !== 'ALL' && !hasRowSektor) ? (row.inv * fbInvRatio) : row.inv;
+                const rTki = (fSektor !== 'ALL' && !hasRowSektor) ? (row.tki * fbTkiRatio) : row.tki;
+
+                // Agregasi daftar Top Sektor dinamis (mengikuti Tahun, TW, Kec, Skala, Status — tetap menampilkan semua sektor agar bisa klik-pindah cepat)
+                if (hasRowSektor && matchTahun && matchTw && matchKec && matchSkala && matchStatus) {
+                    const sKey = row.sek || 'Lainnya';
+                    if (!dynamicSektorStats[sKey]) dynamicSektorStats[sKey] = { laporan: 0, investasi: 0, tki: 0 };
+                    dynamicSektorStats[sKey].laporan += row.lap;
+                    dynamicSektorStats[sKey].investasi += row.inv;
+                    dynamicSektorStats[sKey].tki += row.tki;
+                }
+
+                if (matchTahun && matchTw && matchKec && matchStatus && matchSektor) {
                     if (skalaStats[row.sk]) {
-                        skalaStats[row.sk].lap += row.lap;
-                        skalaStats[row.sk].inv += row.inv;
-                        skalaStats[row.sk].tki += row.tki;
+                        skalaStats[row.sk].lap += rLap;
+                        skalaStats[row.sk].inv += rInv;
+                        skalaStats[row.sk].tki += rTki;
                     }
                 }
 
-                if (matchTahun && matchTw && matchSkala && matchStatus) {
+                if (matchTahun && matchTw && matchSkala && matchStatus && matchSektor) {
                     if (kecStats[row.kec]) {
-                        kecStats[row.kec].lap += row.lap;
-                        kecStats[row.kec].inv += row.inv;
-                        kecStats[row.kec].tki += row.tki;
+                        kecStats[row.kec].lap += rLap;
+                        kecStats[row.kec].inv += rInv;
+                        kecStats[row.kec].tki += rTki;
                     }
                 }
 
-                if (matchTw && matchKec && matchSkala && matchStatus) {
+                if (matchTw && matchKec && matchSkala && matchStatus && matchSektor) {
                     if (yearStats[row.th]) {
-                        yearStats[row.th].lap += row.lap;
-                        yearStats[row.th].inv += row.inv;
-                        yearStats[row.th].tki += row.tki;
+                        yearStats[row.th].lap += rLap;
+                        yearStats[row.th].inv += rInv;
+                        yearStats[row.th].tki += rTki;
                     }
                 }
 
-                if (matchTahun && matchTw && matchKec && matchSkala && matchStatus) {
-                    totalLap += row.lap;
-                    totalInv += row.inv;
-                    totalTki += row.tki;
+                if (matchTahun && matchTw && matchKec && matchSkala && matchStatus && matchSektor) {
+                    totalLap += rLap;
+                    totalInv += rInv;
+                    totalTki += rTki;
                     if (row.st === 'PMA') {
-                        invPMA += row.inv;
-                        lapPMA += row.lap;
+                        invPMA += rInv;
+                        lapPMA += rLap;
                     } else {
-                        invPMDN += row.inv;
-                        lapPMDN += row.lap;
+                        invPMDN += rInv;
+                        lapPMDN += rLap;
                     }
                 }
             });
+
+            if (fSektor !== 'ALL' && !hasRowSektor) {
+                totalLap = Math.round(totalLap);
+                totalInv = Math.round(totalInv);
+                totalTki = Math.round(totalTki);
+                invPMA = Math.round(invPMA);
+                invPMDN = Math.round(invPMDN);
+                lapPMA = Math.round(lapPMA);
+                lapPMDN = Math.round(lapPMDN);
+                validKecs.forEach(k => {
+                    kecStats[k].lap = Math.round(kecStats[k].lap);
+                    kecStats[k].inv = Math.round(kecStats[k].inv);
+                    kecStats[k].tki = Math.round(kecStats[k].tki);
+                });
+                skalaOrder.forEach(s => {
+                    skalaStats[s].lap = Math.round(skalaStats[s].lap);
+                    skalaStats[s].inv = Math.round(skalaStats[s].inv);
+                    skalaStats[s].tki = Math.round(skalaStats[s].tki);
+                });
+                yearsOrder.forEach(y => {
+                    yearStats[y].lap = Math.round(yearStats[y].lap);
+                    yearStats[y].inv = Math.round(yearStats[y].inv);
+                    yearStats[y].tki = Math.round(yearStats[y].tki);
+                });
+            }
 
             // Update Kartu KPI
             document.getElementById('lkpm-val-inv').textContent = formatCompactRupiah(totalInv);
@@ -4659,7 +4814,7 @@
 
             // Hitung Rata-Rata Realisasi per Laporan & Kecamatan Penyumbang Tertinggi (Murni Data LKPM)
             const avgInvPerLap = totalLap > 0 ? Math.round(totalInv / totalLap) : 0;
-            const sortedKecsByInv = [...validKecs].sort((a, b) => (kecStats[b]?.inv || 0) - (kecStats[a]?.inv || 0));
+            const sortedKecsByInv = [...validKecs].sort((a, b) => (kecStats[b]?.inv || 0) - (kecStats[a]?.inv || 0) || (kecStats[b]?.lap || 0) - (kecStats[a]?.lap || 0));
             const topKecName = sortedKecsByInv[0] || 'Sungailiat';
             const sumAllKecInv = Object.values(kecStats).reduce((acc, cur) => acc + cur.inv, 0) || 1;
             const topKecShare = sumAllKecInv > 0 ? (((kecStats[topKecName]?.inv || 0) / sumAllKecInv) * 100).toFixed(1) : '0.0';
@@ -4668,6 +4823,9 @@
                 const selectedKecShare = sumAllKecInv > 0 ? (((kecStats[fKec]?.inv || 0) / sumAllKecInv) * 100).toFixed(1) : '0.0';
                 document.getElementById('lkpm-val-rasio').textContent = `${selectedKecShare}% Kab. Bangka`;
                 document.getElementById('lkpm-sub-rasio').textContent = `Rata-rata: ${formatCompactRupiah(avgInvPerLap)} / lap`;
+            } else if (totalInv === 0 && totalLap === 0) {
+                document.getElementById('lkpm-val-rasio').textContent = 'Belum Ada Data';
+                document.getElementById('lkpm-sub-rasio').textContent = 'Tidak ada laporan pada filter ini';
             } else {
                 document.getElementById('lkpm-val-rasio').textContent = `${topKecName} (${topKecShare}%)`;
                 document.getElementById('lkpm-sub-rasio').textContent = `Rata-rata: ${formatCompactRupiah(avgInvPerLap)} / lap`;
@@ -4676,20 +4834,29 @@
             // Scope Badge & Narasi Eksekutif
             const minYr = yearsOrder[0] || '2021';
             const maxYr = yearsOrder[yearsOrder.length - 1] || '2026';
-            const scopeParts = [];
-            scopeParts.push(fTahun === 'ALL' ? `${minYr}–${maxYr}` : 'Tahun ' + fTahun);
-            if (fTw !== 'ALL') scopeParts.push('TW ' + fTw);
-            if (fKec !== 'ALL') scopeParts.push('Kec. ' + fKec);
-            if (fSkala !== 'ALL') scopeParts.push(fSkala);
-            if (fStatus !== 'ALL') scopeParts.push(fStatus);
+            const baseScopeParts = [];
+            baseScopeParts.push(fTahun === 'ALL' ? `${minYr}–${maxYr}` : 'Tahun ' + fTahun);
+            if (fTw !== 'ALL') baseScopeParts.push('TW ' + fTw);
+            if (fKec !== 'ALL') baseScopeParts.push('Kec. ' + fKec);
+            if (fSkala !== 'ALL') baseScopeParts.push(fSkala);
+            if (fStatus !== 'ALL') baseScopeParts.push(fStatus);
+
+            const scopeParts = [...baseScopeParts];
+            if (fSektor !== 'ALL') {
+                const shortSek = fSektor.length > 36 ? (fSektor.substring(0, 36) + '...') : fSektor;
+                scopeParts.push(shortSek);
+            }
             document.getElementById('lkpm-active-scope-badge').textContent = scopeParts.join(' | ');
+            const sekScopeBadge = document.getElementById('lkpm-sektor-scope-badge');
+            if (sekScopeBadge) sekScopeBadge.textContent = baseScopeParts.join(' • ');
 
             const wajibTwLap = (skalaStats['Usaha Besar']?.lap || 0) + (skalaStats['Usaha Menengah']?.lap || 0);
             const wajibTwInv = (skalaStats['Usaha Besar']?.inv || 0) + (skalaStats['Usaha Menengah']?.inv || 0);
             const wajibTwShare = totalInv > 0 ? ((wajibTwInv / totalInv) * 100).toFixed(2) : '0.00';
+            const sektorNarasi = fSektor !== 'ALL' ? ` khusus sektor <b>${escapeHtml(fSektor)}</b>` : '';
 
             document.getElementById('lkpm-executive-narrative').innerHTML =
-                `<strong>Ringkasan Kepatuhan LKPM SI PENDATA:</strong> Realisasi investasi tercatat sebesar <b>${formatCompactRupiah(totalInv)}</b> dari <b>${formatNumber(totalLap)} laporan LKPM</b> dengan serapan <b>${formatNumber(totalTki)} TKI</b>. Sebanyak <b>${wajibTwShare}%</b> nilai realisasi berasal dari kelompok wajib lapor <b>Triwulanan (Usaha Besar &amp; Menengah: ${formatNumber(wajibTwLap)} laporan)</b> dan sisanya dari kelompok wajib lapor <b>Semesteran (Usaha Kecil: ${formatNumber(skalaStats['Usaha Kecil']?.lap || 0)} laporan)</b>.`;
+                `<strong>Ringkasan Kepatuhan LKPM SI PENDATA:</strong> Realisasi investasi${sektorNarasi} tercatat sebesar <b>${formatCompactRupiah(totalInv)}</b> dari <b>${formatNumber(totalLap)} laporan LKPM</b> dengan serapan <b>${formatNumber(totalTki)} TKI</b>. Sebanyak <b>${wajibTwShare}%</b> nilai realisasi berasal dari kelompok wajib lapor <b>Triwulanan (Usaha Besar &amp; Menengah: ${formatNumber(wajibTwLap)} laporan)</b> dan sisanya dari kelompok wajib lapor <b>Semesteran (Usaha Kecil: ${formatNumber(skalaStats['Usaha Kecil']?.lap || 0)} laporan)</b>.`;
 
             // Statistik Kepatuhan Agregat (Aman untuk Publik)
             const kepMap = lkpmSrc.kepatuhanSkala || DEFAULT_LKPM_DATA.kepatuhanSkala || {};
@@ -4733,15 +4900,20 @@
                 }
             ];
 
-            const sumAllSkalaInv = Object.values(skalaStats).reduce((acc, cur) => acc + cur.inv, 0) || 1;
+            const sumAllSkalaInv = Object.values(skalaStats).reduce((acc, cur) => acc + cur.inv, 0) || 0;
+            const sumAllSkalaLap = Object.values(skalaStats).reduce((acc, cur) => acc + cur.lap, 0) || 0;
             const skalaContainer = document.getElementById('lkpm-skala-cards-container');
             if (skalaContainer) {
                 skalaContainer.innerHTML = skalaMeta.map(m => {
                     const st = skalaStats[m.key] || { lap: 0, inv: 0, tki: 0 };
-                    const pctInv = ((st.inv / sumAllSkalaInv) * 100).toFixed(2);
+                    const pctInv = sumAllSkalaInv > 0 ? ((st.inv / sumAllSkalaInv) * 100).toFixed(2) : '0.00';
+                    const pctLap = sumAllSkalaLap > 0 ? ((st.lap / sumAllSkalaLap) * 100).toFixed(1) : '0.0';
                     const isSelected = (fSkala === m.key);
                     const totProyekSkala = (m.sudahProyek + m.belumProyek) || 1;
-                    const patuhPct = m.key === 'Usaha Mikro' ? 'Dikecualikan' : (((m.sudahProyek / totProyekSkala) * 100).toFixed(1) + '% Proyek Aktif Lapor');
+                    // Adaptif: tampilkan % Proyek Aktif Lapor saat Semua Sektor, dan % Porsi Laporan Sektor saat 1 Sektor dipilih
+                    const rightBottomText = fSektor !== 'ALL'
+                        ? (m.key === 'Usaha Mikro' && st.lap === 0 ? 'Dikecualikan' : `${pctLap}% Porsi Laporan Sektor`)
+                        : (m.key === 'Usaha Mikro' ? 'Dikecualikan' : (((m.sudahProyek / totProyekSkala) * 100).toFixed(1) + '% Proyek Aktif Lapor'));
 
                     return `
                         <div class="col-md-6 col-lg-3">
@@ -4757,11 +4929,11 @@
                                     <span><b>${formatNumber(st.tki)}</b> TKI</span>
                                 </div>
                                 <div class="progress mt-2" style="height: 5px;">
-                                    <div class="progress-bar" style="width: ${Math.max(2, pctInv)}%; background-color: ${m.color};"></div>
+                                    <div class="progress-bar" style="width: ${st.inv > 0 ? Math.max(2, pctInv) : 0}%; background-color: ${m.color};"></div>
                                 </div>
                                 <div class="d-flex justify-content-between mt-1" style="font-size: 0.7rem;">
                                     <span class="text-muted">Porsi Rp: <b>${pctInv}%</b></span>
-                                    <span class="fw-semibold text-primary">${patuhPct}</span>
+                                    <span class="fw-semibold text-primary">${rightBottomText}</span>
                                 </div>
                             </div>
                         </div>
@@ -4776,8 +4948,8 @@
             const tbodyKec = document.getElementById('table-lkpm-kec-body');
             const tfootKec = document.getElementById('table-lkpm-kec-foot');
             if (tbodyKec) {
-                const sortedKecs = [...validKecs].sort((a, b) => (kecStats[b]?.inv || 0) - (kecStats[a]?.inv || 0));
-                const denomCountyInv = sortedKecs.reduce((acc, k) => acc + (kecStats[k]?.inv || 0), 0) || 1;
+                const sortedKecs = [...validKecs].sort((a, b) => (kecStats[b]?.inv || 0) - (kecStats[a]?.inv || 0) || (kecStats[b]?.lap || 0) - (kecStats[a]?.lap || 0));
+                const denomCountyInv = sortedKecs.reduce((acc, k) => acc + (kecStats[k]?.inv || 0), 0) || 0;
                 let sumLapK = 0, sumInvK = 0, sumTkiK = 0;
 
                 tbodyKec.innerHTML = sortedKecs.map(k => {
@@ -4822,7 +4994,7 @@
                                 <td class="text-muted small">TOTAL SELURUH KAB. BANGKA (8 KECAMATAN)</td>
                                 <td class="text-center text-muted small">${formatNumber(sumLapK)}</td>
                                 <td class="text-end text-muted small">Rp ${formatRupiah(sumInvK)}</td>
-                                <td class="text-center"><span class="badge bg-secondary">100.0%</span></td>
+                                <td class="text-center"><span class="badge bg-secondary">${denomCountyInv > 0 ? '100.0%' : '0.0%'}</span></td>
                                 <td class="text-center text-muted small">${formatNumber(sumTkiK)}</td>
                             </tr>
                         `;
@@ -4832,7 +5004,7 @@
                                 <td class="text-primary">TOTAL 8 KECAMATAN</td>
                                 <td class="text-center">${formatNumber(sumLapK)}</td>
                                 <td class="text-end text-primary">Rp ${formatRupiah(sumInvK)}</td>
-                                <td class="text-center"><span class="badge bg-primary">100.0%</span></td>
+                                <td class="text-center"><span class="badge bg-primary">${denomCountyInv > 0 ? '100.0%' : '0.0%'}</span></td>
                                 <td class="text-center">${formatNumber(sumTkiK)}</td>
                             </tr>
                         `;
@@ -4840,34 +5012,61 @@
                 }
             }
 
-            // Render Top Sektor Realisasi LKPM
+            // Render Top Sektor Realisasi LKPM (Dinamis & Klik-Filter)
             const sekCont = document.getElementById('lkpm-top-sektor-list');
-            if (sekCont && lkpmSrc.sektor) {
-                const sekArr = Object.keys(lkpmSrc.sektor)
-                    .map(s => ({ nama: s, ...lkpmSrc.sektor[s] }))
-                    .sort((a, b) => b.investasi - a.investasi);
-                const maxSekInv = sekArr[0]?.investasi || 1;
+            if (sekCont) {
+                const sektorSourceMap = hasRowSektor ? dynamicSektorStats : (lkpmSrc.sektor || {});
+                const sekArr = Object.keys(sektorSourceMap)
+                    .filter(s => s && s !== 'ALL')
+                    .map(s => ({ nama: s, ...sektorSourceMap[s] }))
+                    .filter(s => (Number(s.laporan) || 0) > 0 || (Number(s.investasi) || 0) > 0)
+                    .sort((a, b) => (b.investasi - a.investasi) || (b.laporan - a.laporan));
 
-                sekCont.innerHTML = sekArr.slice(0, 10).map((s, idx) => {
-                    const pct = Math.max(2, Math.round((s.investasi / maxSekInv) * 100));
-                    return `
-                        <div class="p-2 rounded bg-light border">
-                            <div class="d-flex justify-content-between align-items-start small mb-1 gap-2">
-                                <span class="fw-semibold pe-1" style="white-space: normal; word-break: break-word; flex: 1;" title="${escapeHtml(s.nama)}">
-                                    <span class="badge bg-primary me-1">${idx + 1}</span> ${escapeHtml(s.nama)}
-                                </span>
-                                <span class="fw-bold text-success flex-shrink-0">${formatCompactRupiah(s.investasi)}</span>
+                if (sekArr.length === 0) {
+                    sekCont.innerHTML = '<div class="text-muted small py-4 text-center">Belum ada laporan LKPM pada cakupan filter ini.</div>';
+                } else {
+                    const maxSekInv = sekArr[0]?.investasi || 1;
+                    let activeBannerHtml = '';
+                    if (fSektor !== 'ALL') {
+                        activeBannerHtml = `
+                            <div class="alert alert-primary py-2 px-3 mb-1 small d-flex justify-content-between align-items-center gap-2">
+                                <div class="text-truncate">
+                                    <i class="fas fa-filter me-1"></i><b>Sektor Aktif:</b> ${escapeHtml(fSektor)}
+                                </div>
+                                <button type="button" class="btn btn-xs btn-outline-danger py-0 px-2 flex-shrink-0" style="font-size: 0.7rem;" onclick="toggleLkpmSektorFilter('${escapeHtml(fSektor).replace(/'/g, "\\'")}')">
+                                    <i class="fas fa-times me-1"></i>Reset
+                                </button>
                             </div>
-                            <div class="progress mb-1" style="height: 5px;">
-                                <div class="progress-bar bg-success" style="width: ${pct}%"></div>
+                        `;
+                    }
+
+                    sekCont.innerHTML = activeBannerHtml + sekArr.map((s, idx) => {
+                        const pct = s.investasi > 0 ? Math.max(2, Math.round((s.investasi / maxSekInv) * 100)) : 0;
+                        const isSelSek = (fSektor === s.nama);
+                        const safeSekArg = s.nama.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                        const activeTag = isSelSek
+                            ? `<span class="badge bg-primary ms-1" style="font-size:0.65rem;"><i class="fas fa-check me-1"></i>Filter Aktif</span>`
+                            : '';
+
+                        return `
+                            <div class="p-2 rounded border clickable-row ${isSelSek ? 'selected-row border-primary' : 'bg-light'}" onclick="toggleLkpmSektorFilter('${safeSekArg}')" title="Klik untuk memfilter khusus sektor ${escapeHtml(s.nama)}">
+                                <div class="d-flex justify-content-between align-items-start small mb-1 gap-2">
+                                    <span class="fw-semibold pe-1" style="white-space: normal; word-break: break-word; flex: 1;" title="${escapeHtml(s.nama)}">
+                                        <span class="badge ${isSelSek ? 'bg-success' : 'bg-primary'} me-1">${idx + 1}</span> ${escapeHtml(s.nama)} ${activeTag}
+                                    </span>
+                                    <span class="fw-bold text-success flex-shrink-0">${formatCompactRupiah(s.investasi)}</span>
+                                </div>
+                                <div class="progress mb-1" style="height: 5px;">
+                                    <div class="progress-bar bg-success" style="width: ${pct}%"></div>
+                                </div>
+                                <div class="d-flex justify-content-between text-muted" style="font-size: 0.7rem;">
+                                    <span>${formatNumber(s.laporan)} Laporan LKPM</span>
+                                    <span>Serapan: ${formatNumber(s.tki)} TKI</span>
+                                </div>
                             </div>
-                            <div class="d-flex justify-content-between text-muted" style="font-size: 0.7rem;">
-                                <span>${formatNumber(s.laporan)} Laporan LKPM</span>
-                                <span>Serapan: ${formatNumber(s.tki)} TKI</span>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
+                        `;
+                    }).join('');
+                }
             }
 
             if (typeof Chart === 'undefined') return;
@@ -4934,7 +5133,7 @@
             const ctxComp = document.getElementById('chartRencanaVsRealisasi')?.getContext('2d');
             if (ctxComp) {
                 if (chartRencanaVsRealisasiInstance) chartRencanaVsRealisasiInstance.destroy();
-                const kecLabels = [...validKecs].sort((a, b) => (kecStats[b]?.inv || 0) - (kecStats[a]?.inv || 0));
+                const kecLabels = [...validKecs].sort((a, b) => (kecStats[b]?.inv || 0) - (kecStats[a]?.inv || 0) || (kecStats[b]?.lap || 0) - (kecStats[a]?.lap || 0));
                 const realVals = kecLabels.map(k => kecStats[k]?.inv || 0);
                 const lapVals = kecLabels.map(k => kecStats[k]?.lap || 0);
 
@@ -5007,6 +5206,18 @@
             const fKec = document.getElementById('lkpm-filter-kec')?.value || 'ALL';
             const fSkala = document.getElementById('lkpm-filter-skala')?.value || 'ALL';
             const fStatus = document.getElementById('lkpm-filter-status')?.value || 'ALL';
+            const fSektor = document.getElementById('lkpm-filter-sektor')?.value || 'ALL';
+
+            const aggRows = lkpmSrc?.aggList || [];
+            const hasRowSektor = aggRows.some(r => r.sek && r.sek !== 'ALL');
+
+            let fbInvRatio = 1, fbLapRatio = 1, fbTkiRatio = 1;
+            if (fSektor !== 'ALL' && !hasRowSektor && lkpmSrc?.sektor && lkpmSrc.sektor[fSektor]) {
+                const sObj = lkpmSrc.sektor[fSektor];
+                fbInvRatio = (Number(sObj.investasi) || 0) / (Number(lkpmSrc.kpi?.totalInvestasi) || 1);
+                fbLapRatio = (Number(sObj.laporan) || 0) / (Number(lkpmSrc.kpi?.totalLaporan) || 1);
+                fbTkiRatio = (Number(sObj.tki) || 0) / (Number(lkpmSrc.kpi?.totalTKI) || 1);
+            }
 
             const validKecs = ['Sungailiat', 'Riau Silip', 'Merawang', 'Puding Besar', 'Bakam', 'Mendo Barat', 'Belinyu', 'Pemali'];
             const kecStatsAll = {};
@@ -5019,39 +5230,59 @@
             let totalLap = 0, totalInv = 0, totalTki = 0;
             let invPMA = 0, invPMDN = 0, lapPMA = 0, lapPMDN = 0;
 
-            (lkpmSrc?.aggList || []).forEach(row => {
+            aggRows.forEach(row => {
                 const matchTahun = (fTahun === 'ALL' || String(row.th) === String(fTahun));
                 const matchTw = (fTw === 'ALL' || String(row.tw) === String(fTw));
                 const matchKec = (fKec === 'ALL' || row.kec === fKec);
                 const matchSkala = (fSkala === 'ALL' || row.sk === fSkala);
                 const matchStatus = (fStatus === 'ALL' || row.st === fStatus);
+                const matchSektor = (fSektor === 'ALL' || !hasRowSektor || row.sek === fSektor);
 
-                if (matchTahun && matchTw && matchSkala && matchStatus && kecStatsAll[row.kec]) {
-                    kecStatsAll[row.kec].lap += row.lap;
-                    kecStatsAll[row.kec].inv += row.inv;
-                    kecStatsAll[row.kec].tki += row.tki;
+                const rLap = (fSektor !== 'ALL' && !hasRowSektor) ? (row.lap * fbLapRatio) : row.lap;
+                const rInv = (fSektor !== 'ALL' && !hasRowSektor) ? (row.inv * fbInvRatio) : row.inv;
+                const rTki = (fSektor !== 'ALL' && !hasRowSektor) ? (row.tki * fbTkiRatio) : row.tki;
+
+                if (matchTahun && matchTw && matchSkala && matchStatus && matchSektor && kecStatsAll[row.kec]) {
+                    kecStatsAll[row.kec].lap += rLap;
+                    kecStatsAll[row.kec].inv += rInv;
+                    kecStatsAll[row.kec].tki += rTki;
                 }
-                if (matchTahun && matchTw && matchKec && matchStatus && skalaStats[row.sk]) {
-                    skalaStats[row.sk].lap += row.lap;
-                    skalaStats[row.sk].inv += row.inv;
-                    skalaStats[row.sk].tki += row.tki;
+                if (matchTahun && matchTw && matchKec && matchStatus && matchSektor && skalaStats[row.sk]) {
+                    skalaStats[row.sk].lap += rLap;
+                    skalaStats[row.sk].inv += rInv;
+                    skalaStats[row.sk].tki += rTki;
                 }
-                if (matchTahun && matchTw && matchKec && matchSkala && matchStatus) {
-                    totalLap += row.lap;
-                    totalInv += row.inv;
-                    totalTki += row.tki;
-                    if (row.st === 'PMA') { invPMA += row.inv; lapPMA += row.lap; }
-                    else { invPMDN += row.inv; lapPMDN += row.lap; }
+                if (matchTahun && matchTw && matchKec && matchSkala && matchStatus && matchSektor) {
+                    totalLap += rLap;
+                    totalInv += rInv;
+                    totalTki += rTki;
+                    if (row.st === 'PMA') { invPMA += rInv; lapPMA += rLap; }
+                    else { invPMDN += rInv; lapPMDN += rLap; }
                 }
             });
 
-            const countyTotalInv = Object.values(kecStatsAll).reduce((a, b) => a + b.inv, 0) || 1;
+            if (fSektor !== 'ALL' && !hasRowSektor) {
+                totalLap = Math.round(totalLap); totalInv = Math.round(totalInv); totalTki = Math.round(totalTki);
+                invPMA = Math.round(invPMA); invPMDN = Math.round(invPMDN); lapPMA = Math.round(lapPMA); lapPMDN = Math.round(lapPMDN);
+                validKecs.forEach(k => {
+                    kecStatsAll[k].lap = Math.round(kecStatsAll[k].lap);
+                    kecStatsAll[k].inv = Math.round(kecStatsAll[k].inv);
+                    kecStatsAll[k].tki = Math.round(kecStatsAll[k].tki);
+                });
+                skalaOrder.forEach(s => {
+                    skalaStats[s].lap = Math.round(skalaStats[s].lap);
+                    skalaStats[s].inv = Math.round(skalaStats[s].inv);
+                    skalaStats[s].tki = Math.round(skalaStats[s].tki);
+                });
+            }
+
+            const countyTotalInv = Object.values(kecStatsAll).reduce((a, b) => a + b.inv, 0) || 0;
             const targetKecs = fKec === 'ALL'
-                ? [...validKecs].sort((a, b) => (kecStatsAll[b]?.inv || 0) - (kecStatsAll[a]?.inv || 0))
+                ? [...validKecs].sort((a, b) => (kecStatsAll[b]?.inv || 0) - (kecStatsAll[a]?.inv || 0) || (kecStatsAll[b]?.lap || 0) - (kecStatsAll[a]?.lap || 0))
                 : [fKec];
 
             return {
-                fTahun, fTw, fKec, fSkala, fStatus,
+                fTahun, fTw, fKec, fSkala, fStatus, fSektor,
                 totalLap, totalInv, totalTki,
                 invPMA, invPMDN, lapPMA, lapPMDN,
                 countyTotalInv, kecStatsAll, skalaStats, targetKecs
@@ -5091,6 +5322,7 @@
                 `• *Wilayah:* ${s.fKec === 'ALL' ? 'Seluruh Kab. Bangka (8 Kecamatan)' : 'Kecamatan ' + s.fKec}\n` +
                 `• *Skala Usaha:* ${s.fSkala === 'ALL' ? 'Semua Skala Usaha' : s.fSkala}\n` +
                 `• *Status Modal:* ${s.fStatus === 'ALL' ? 'PMDN & PMA' : s.fStatus}\n` +
+                `• *Sektor Usaha:* ${s.fSektor === 'ALL' ? 'Semua Sektor Usaha' : s.fSektor}\n` +
                 `----------------------------------------\n` +
                 `📊 *CAPAIAN REALISASI INVESTASI (LKPM):*\n` +
                 `• *Total Realisasi Investasi:* ${formatCompactRupiah(s.totalInv)} (Rp ${formatRupiah(s.totalInv)})\n` +
@@ -5117,6 +5349,7 @@
             const kecDesc = s.fKec === 'ALL' ? 'Semua Kecamatan (8 Kecamatan)' : 'Kecamatan ' + s.fKec;
             const skalaDesc = s.fSkala === 'ALL' ? 'Semua Skala Usaha' : s.fSkala;
             const statusDesc = s.fStatus === 'ALL' ? 'Semua Status Modal (PMDN & PMA)' : s.fStatus;
+            const sektorDesc = s.fSektor === 'ALL' ? 'Semua Sektor Usaha' : s.fSektor;
 
             let rowsHtml = '';
             let sumLap = 0, sumInv = 0, sumTki = 0;
@@ -5140,7 +5373,7 @@
                 `;
             });
 
-            const totalSharePct = s.countyTotalInv > 0 ? Math.min(100, ((sumInv / s.countyTotalInv) * 100)).toFixed(2) : '100.00';
+            const totalSharePct = s.countyTotalInv > 0 ? Math.min(100, ((sumInv / s.countyTotalInv) * 100)).toFixed(2) : '0.00';
 
             const htmlTable = `
                 <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
@@ -5164,7 +5397,7 @@
                         </tr>
                         <tr>
                             <td colspan="6" style="font-size:9.5pt; text-align:center; padding-bottom: 12px;">
-                                Tahun: <b>${escapeHtml(tahunDesc)}</b> | Periode: <b>${escapeHtml(twDesc)}</b> | Wilayah: <b>${escapeHtml(kecDesc)}</b> | Skala Usaha: <b>${escapeHtml(skalaDesc)}</b> | Status Modal: <b>${escapeHtml(statusDesc)}</b>
+                                Tahun: <b>${escapeHtml(tahunDesc)}</b> | Periode: <b>${escapeHtml(twDesc)}</b> | Wilayah: <b>${escapeHtml(kecDesc)}</b> | Skala Usaha: <b>${escapeHtml(skalaDesc)}</b> | Status Modal: <b>${escapeHtml(statusDesc)}</b> | Sektor: <b>${escapeHtml(sektorDesc)}</b>
                             </td>
                         </tr>
                         <tr><td colspan="6"></td></tr>
